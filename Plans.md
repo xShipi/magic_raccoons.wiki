@@ -1,32 +1,47 @@
 # Követelemények
 
-TODO
+TODO - Bence
 
 ## Funkcionális követelmények
 
-TODO
+TODO - Bence
 
 ## Biztonsági követelmények
 
-TODO
+TODO - Bence
 
 ## Threat assessment
 
-TODO
+TODO - Zsófi
 
 ## Szükséges biztonsági funkcionalitások
 
-TODO
+TODO - Zsolt
 
 # Architektúra tervek
 
-TODO
+TODO - Zsolt
 
 ## A rendszer struktúrája
 
-TODO
+TODO - Dávid
 
 ## A rendszer viselkedése
 
-TODO
+TODO - Dávid
+
+# Tesztelési tervek
+
+TODO: bővítés
+
+## Funkcionalitás
+
+Unit tesztek
+Integrációs tesztek -> backend és c komponens
+Rendszer teszt -> felületen manuális tesztelés
+
+## Biztonsági
+c -> sonarlint, infer a make file-on, memória teszt
+frontend, backend -> sonarlint
+Fél automata teszt, végpontok elérése bejelentkezés nélkül, tesztelése rossz jogokkal
 
