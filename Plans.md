@@ -1,14 +1,47 @@
 # Követelemények
 
-TODO - Bence
+Ebben a fejezetben összefoglaljuk a webshoppal kapcsolatos követelményeket. A használati eseteken keresztül felsoroljuk a rendszerrel szemben támasztott funkcionális követelményeket. Kifejtjük továbbá a rendszerrel szemben támasztott biztonsági követelményeket, az azokhoz szükséges funkcionalitásokat és értékeljük az alkalmazás assetjeit.
 
 ## Funkcionális követelmények
 
-TODO - Bence
+Jelen részfejezetben felsoroljuk a funkcionális követelményeket bemutatjuk a rendszer Use-case diagramját, melyen minden követelmény megtalálható. A rendszer felhasználói két csoportba soroljuk. A felhasználók csoportjába tartoznak a hagyományos vásárlók, az adminisztrátorok pedig az alkalmazás üzemeltetéséért felelnek. A webshop finomított funkcionális követelményei a következők:
+1. A falhasználóknak tudniuk kell regisztrálni.
+1. A felhasználóknak tudniuk kell bejelentkezni.
+1. A felhasználóknak tudniuk kell CAFF file-okat feltölteniük.
+1. A felhasználóknak tudniuk kell CAFF file-okat letölteniük.
+1. A felhasználóknak tudniuk kell CAFF file-okat böngészniük, nézegetniük, keresniük.
+1. A felhasználóknak tudniuk kell CAFF file-okhoz megjegyzést hozzáfüzniük.
+1. A rendszer adminisztrátorainak tudniuk kell a képekhez füzzött megjegyzéseket módosítaniuk.
+1. A rendszer adminisztrátorainak tudniuk kell a a képeket törölniük.
+
+A rendszer Use-case diagrammja az 1.ábrán látható:
+
+
+![image](https://user-images.githubusercontent.com/61625324/194158125-0088ac4b-e9a2-49b5-ba9a-627859b4ed83.png)
 
 ## Biztonsági követelmények
 
-TODO - Bence
+Ebben a fejezetben ismertetjük az alkalmazás biztonsági követelményeit a funkcionális követelmények ismeretében. Célünk a rendszer határainak definiálása és a károkat okozó működés megakadájozása. A biztonsági követelményeket a CIA és AAA módszerek alapján modelleztük, ezek alapján hat kategóriába sorolhatjuk:
+### Bizalmasság (confidentiality):
+* A felhasználók csak a saját személyes adatait láthatják.
+* A CAFF és CIFF file-ok adatait a felhasználók nem láthatják.
+* A képekhez fűzött megjegyzéseket a felhasználók is láthatják.
+* A jelszónak megfelelően biztosítottnak kell lennie.                                        // Ez szerintem nem ide tartozik @Bence
+### Integritás (integrity)
+![image](https://user-images.githubusercontent.com/61625324/194169922-c6d2f1a3-6277-46b8-8c18-8414018e36a6.png)
+
+* Sem felhasználók sem adminisztrátorok nem változtathatnak CAFF file-okat.
+* CAFF file-okat csak az adminisztrátorok törölhetnek. 
+* A felhasználók és az adminisztrátorok is tölthetnek fel, tölthetnek le és böngészhetnek CAFF file-okat.
+### Elérhetőség (availability)
+* Az alkalmazás nemtámaszt követelményeket az elérhetőséggel szemben.
+### Autentikáció (authentication)
+* Biztonsági okoból azt a döntést hoztuk, hogy minden funkció csak autentikáció és autorizáció után érhető el.
+* Felhasználói fiókokat regisztrációval lehet létrehozni.
+### Autorizáció (authorization)
+* A rendszer funkciói autorizáció után érhetőek el.
+### Auditálás (auditing)
+* A felhasználók kéréseit és az adatbázis műveleteket naplózni kell.
 
 ## Threat assessment
 
