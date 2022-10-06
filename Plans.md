@@ -60,8 +60,18 @@ TODO - Zsolt
 TODO - Dávid
 
 ## A rendszer viselkedése
+A rendszer use-case-eihez tartozik egy szekvencia leíró szekvencia diagram, ezeken a rendszer magas szintű viselkedése található, így a funkciók részletes megoldása az implementációra van bízva. A rendszerben történő események naplózva vannak, viszont ez explicit nem szerepel az ábrákon, megjegyzésként van megjelenítve a könnyebb átláthatóság érdekében.
 
-TODO - Dávid
+![image](https://user-images.githubusercontent.com/50055926/194429742-d06264e9-51ca-42c1-ad95-4264a1443752.png) \
+Opcionális regisztrációt és belépést ábrázóló szekvencia diagram
+
+A rendszer eléréshez kötelező a regisztráció, így azt biztonsítani kell hogy csak a megfelelő autentikáció után várjon elérhetővé a rendszer. Sikertelen belépés vagy regisztráció után ezt az eseményt jelzi a rendszer.
+
+![image](https://user-images.githubusercontent.com/50055926/194429947-6bf4dae0-824a-4c92-af6d-5edb455f7f8e.png) \
+Felhasználói szerepkör által elérhető műveletek szekvencia diagramja
+
+![image](https://user-images.githubusercontent.com/50055926/194430011-821ad7e5-0116-4a0d-ba71-1583d858521e.png) \
+Adminisztrátor szerepkör által elérhető műveletek szekvencia diagramja
 
 # Tesztelési tervek
 
