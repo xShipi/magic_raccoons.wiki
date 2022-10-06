@@ -79,16 +79,21 @@ A szekvencia diagram az adminisztrátori jogosultsággal elérhető interakciók
 
 # Tesztelési tervek
 
-TODO: bővítés
-
 ## Funkcionalitás
 
-Unit tesztek
-Integrációs tesztek -> backend és c komponens
-Rendszer teszt -> felületen manuális tesztelés
+A funkcionalitás teszteléséhez az egyik választott eszköz a Unit tesztek, hogy a megfelelő moduluk az elvárt szolgáltatásokat biztosítsák.
+
+Másik eszköz az e2e tesztelés melyben az egész rendszer funkcionaltását teszteljük manuálisan vagy automatikusan.
 
 ## Biztonsági
-c -> sonarlint, infer a make file-on, memória teszt
-frontend, backend -> sonarlint
-Fél automata teszt, végpontok elérése bejelentkezés nélkül, tesztelése rossz jogokkal
+Biztonsági tesztelésben segítségül vesszük a már létező statikus kódellenörző programokat hogy kiszűrjük a tipikus, gyakori hibákat a fejlesztés során.
+Egyik ilyen eszköz a Sonarlint ami beépül a fejlesztő környzetekbe, vagy futtatható magában is.
+
+Az alkalmazás kritikus része a CAFF feldolgó ezért ennek az ellenőrzéséhez több eszközt is használni fogunk a Sonarlint-en kívül.
+Mivel ebben a modulban nincs garbage collector, így a memórakezelésre figyleni kell a hibákat kiszőrni, ezért a memórakezelést vargrind-et fogunk használni.
+Másik eszköz az infer ami segít a hibákat ellenőrízni.
+
+A szerepkörök biztosítása is lényeges figyelmet igényel, így a különböző funciók elérése tesztelve lesz különböző szerepkörökkel: vendég(nincs belépve), felhasználó adminisztrátor.
+
+A naplózás ellenörzése is a központban van, itt a tesztelés célja a naplófájlok formátumának ellenőrzése(feldolgozható, kereshető) és a hozzáférés engedélyek megvizsgálása.
 
