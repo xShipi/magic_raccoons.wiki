@@ -53,7 +53,7 @@ TODO - Zsolt
 
 # Architektúra tervek
 
-TODO - Zsolt
+![image](https://user-images.githubusercontent.com/35422187/194508938-478e9ce3-e86c-49eb-98aa-5032cc60e490.png)
 
 ## A rendszer struktúrája
 
