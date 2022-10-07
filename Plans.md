@@ -49,7 +49,24 @@ TODO - Zsófi
 
 ## Szükséges biztonsági funkcionalitások
 
-TODO - Zsolt
+A biztonsági követelmények kielégítéséhez többféle biztonsági funkcionalitást kell megterveznünk, implementálnunk és tesztelnünk. A szükséges biztonsági funkcionalitások listáját a biztonsági követelmények és abuse case-ek elemzésével kaphatjuk meg.
+
+#### Autentikáció
+Mivel alkalmazásunkkal böngészőn keresztül lépnek interakcióba a felhasználók, így a jelszó alapú azonosításra épülő autentikáció használata mellett döntöttünk.
+A jelszóra vonatkozó követelmények:
+- legalább 8 karakter hosszú,
+- tartalmazzon nagybetűt, kisbetűt és számot
+#### Autorizáció
+Kétféle szerepkört tudunk meghatározni:
+- felhasználó (vásárló)
+  - CAFF fájl feltöltés/letöltés/keresés
+  - belépés
+  - CAFF fájlhoz megjegyzés hozzáfűzése
+- adminisztrátor
+  - minden, amit a vásárló tud
+  - CAFF fájl törlése/módosítása
+
+Ennek a megvalósításához szerep alapú autorizációs mechanizmust kell implementálnunk.
 
 # Architektúra tervek
 
