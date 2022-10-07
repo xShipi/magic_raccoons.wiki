@@ -4,15 +4,15 @@ Ebben a fejezetben összefoglaljuk a webshoppal kapcsolatos követelményeket. A
 
 ## Funkcionális követelmények
 
-Jelen részfejezetben felsoroljuk a funkcionális követelményeket bemutatjuk a rendszer Use-case diagramját, melyen minden követelmény megtalálható. A rendszer felhasználói két csoportba soroljuk. A felhasználók csoportjába tartoznak a hagyományos vásárlók, az adminisztrátorok pedig az alkalmazás üzemeltetéséért felelnek. A webshop finomított funkcionális követelményei a következők:
+Jelen részfejezetben felsoroljuk a funkcionális követelményeket bemutatjuk a rendszer Use-case diagramját, melyen minden követelmény megtalálható. A rendszer felhasználóit két csoportba soroljuk. A felhasználók csoportjába tartoznak a hagyományos vásárlók, az adminisztrátorok pedig az alkalmazás üzemeltetéséért felelnek. A webshop finomított funkcionális követelményei a következők:
 1. A falhasználóknak tudniuk kell regisztrálni.
 1. A felhasználóknak tudniuk kell bejelentkezni.
 1. A felhasználóknak tudniuk kell CAFF file-okat feltölteniük.
 1. A felhasználóknak tudniuk kell CAFF file-okat letölteniük.
 1. A felhasználóknak tudniuk kell CAFF file-okat böngészniük, nézegetniük, keresniük.
-1. A felhasználóknak tudniuk kell CAFF file-okhoz megjegyzést hozzáfüzniük.
-1. A rendszer adminisztrátorainak tudniuk kell a képekhez füzzött megjegyzéseket módosítaniuk.
-1. A rendszer adminisztrátorainak tudniuk kell a a képeket törölniük.
+1. A felhasználóknak tudniuk kell CAFF file-okhoz megjegyzést hozzáfűzniük.
+1. A rendszer adminisztrátorainak tudniuk kell a képekhez fűzzött megjegyzéseket módosítaniuk.
+1. A rendszer adminisztrátorainak tudniuk kell a képeket törölniük.
 
 A rendszer Use-case diagrammja az 1.ábrán látható:
 
@@ -21,7 +21,7 @@ A rendszer Use-case diagrammja az 1.ábrán látható:
 
 ## Biztonsági követelmények
 
-Ebben a fejezetben ismertetjük az alkalmazás biztonsági követelményeit a funkcionális követelmények ismeretében. Célünk a rendszer határainak definiálása és a károkat okozó működés megakadájozása. A biztonsági követelményeket a CIA és AAA módszerek alapján modelleztük, ezek alapján hat kategóriába sorolhatjuk:
+Ebben a fejezetben ismertetjük az alkalmazás biztonsági követelményeit a funkcionális követelmények ismeretében. Célunk a rendszer határainak definiálása és a károkat okozó működés megakadályozása. A biztonsági követelményeket a CIA és AAA módszerek alapján modelleztük, ezek alapján hat kategóriába sorolhatjuk:
 ### Bizalmasság (confidentiality):
 * A felhasználók csak a saját személyes adatait láthatják.
 * A CAFF és CIFF file-ok adatait a felhasználók nem láthatják.
@@ -34,7 +34,7 @@ Ebben a fejezetben ismertetjük az alkalmazás biztonsági követelményeit a fu
 * CAFF file-okat csak az adminisztrátorok törölhetnek. 
 * A felhasználók és az adminisztrátorok is tölthetnek fel, tölthetnek le és böngészhetnek CAFF file-okat.
 ### Elérhetőség (availability)
-* Az alkalmazás nemtámaszt követelményeket az elérhetőséggel szemben.
+* Az alkalmazás nem támaszt követelményeket az elérhetőséggel szemben.
 ### Autentikáció (authentication)
 * Biztonsági okoból azt a döntést hoztuk, hogy minden funkció csak autentikáció és autorizáció után érhető el.
 * Felhasználói fiókokat regisztrációval lehet létrehozni.
