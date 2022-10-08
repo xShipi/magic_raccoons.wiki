@@ -45,7 +45,22 @@ Ebben a fejezetben ismertetjük az alkalmazás biztonsági követelményeit a fu
 
 ## Threat assessment
 
-TODO - Zsófi
+## Asset-ek
+### Fizikai asset-ek
+Legalább egy szerver gépre lesz szükség, melyen a szoftver fut, de a felhasználók száma akár indokolhatja több szervergép használatát is, illetve a szervergépek által nyújtott szolgáltatások elérhetővé tételéhez hálózati eszközökre is szükség van.
+### Emberi asset-ek
+Maguk az alap felhasználók és az adminisztrátorok a rendszer emberi asset-jei.
+### Logikai asset-ek
+Négy adatbázis szükséges a rendszer által kezelt adatok tárolásához:
+- felhasználói adatokat tartalmazó adatbázis
+- CIFF fájlok adatait tartalmazó adatbázis
+- CAFF fájlok adatait tartalmazó adatbázis.
+- CAFF fájlokhoz fűzött megjegyzésekhez tartozó adatokat (megjegyzés, idő, felhasználónév) tartalmazó adatbázis
+
+Továbbá szükség lesz egy komponensre, mely a felhasználók autentikációjáért felelős, hiszen minden tevékenység csak a bejelentkezést követően lehetséges. Ezen komponens számára hozzáférhetővé kell tenni a felhasználói adatokat. Ezt a felhasználói adatokat kezelő komponens biztosítja számára. A felhasználói adatkezelőn keresztül intézhető a regisztráció és a felhasználói adatok módosítása is (tehát nem csak olvasni tudja az adatokat, hanem írni is). A CAFF fájlok adatainak kezeléséhez is szükség van egy komponensre. CAFF fájlok fel- és letöltését, kereshetőségét illetve törlését egy erre dedikált komponens végzi el, mely írni és olvasni is képes mind a CAFF mind a CIFF fájlok adatait, mivel pl. egy CAFF fájl törlése magával vonhatja több CIFF fájl törlését is.
+Annak érdekében, hogy megjegyzést is fűzhessenek a felhasználók a CAFF fájlokhoz egy megjegyzéskezelő komponenst is kell implementálni. Ez csak a megjegyzéseket tartalmazó adatbázishoz fér hozzá, illetve a CAFF kezelő komponens intézhet kérést felé CAFF fájl törlése esetén.
+
+To be continued
 
 ## Szükséges biztonsági funkcionalitások
 
