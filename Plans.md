@@ -45,12 +45,12 @@ Ebben a fejezetben ismertetjük az alkalmazás biztonsági követelményeit a fu
 
 ## Threat assessment
 
-## Asset-ek
-### Fizikai asset-ek
+### Asset-ek
+#### Fizikai asset-ek
 Legalább egy szerver gépre lesz szükség, melyen a szoftver fut, de a felhasználók száma akár indokolhatja több szervergép használatát is, illetve a szervergépek által nyújtott szolgáltatások elérhetővé tételéhez hálózati eszközökre is szükség van.
-### Emberi asset-ek
+#### Emberi asset-ek
 Maguk az alap felhasználók és az adminisztrátorok a rendszer emberi asset-jei.
-### Logikai asset-ek
+#### Logikai asset-ek
 Két adatbázis szükséges a rendszer által kezelt adatok tárolásához:
 - felhasználói adatokat tartalmazó adatbázis
 - és a CAFF fájlokhoz tartozó adatokat tartalmazó adatbázis.
@@ -59,7 +59,25 @@ Utóbbihoz érdemes két táblát használni. Az egyik táblában CAFF fájlonk�
 
 Továbbá szükség lesz egy komponensre, mely a felhasználók autentikációjáért felelős, hiszen minden tevékenység csak a bejelentkezést követően lehetséges. Ezen komponens számára hozzáférhetővé kell tenni a felhasználói adatokat. Ezt a felhasználói adatokat kezelő komponens biztosítja számára. A felhasználói adatkezelőn keresztül intézhető a regisztráció és a felhasználói adatok módosítása is (tehát nem csak olvasni tudja az adatokat, hanem írni is). A CAFF fájlok adatainak kezeléséhez is szükség van egy komponensre. CAFF fájlok fel- és letöltését, kereshetőségét, törlését és megjegyzés hozzáfűzését egy erre dedikált komponens végzi el, mely írni és olvasni is képes a CAFF fájlok adatait. Mivel pl. megjegyzés hozzáfűzése során publikus lesz a megjegyzést író felhasználóneve, ezért a CAFF fájlkezelő is kérhet le adatokat a felhasználói adatkezelőtől.
 
-To be continued
+###  Támadó modell
+A veszélyforrások rendszerezéséhez a STRIDE keretrendszert használjuk.
+#### Megszemélyesítés (spoofing)
+Bármilyen regisztrálatlan, külső szereplő indíthat olyan támadást, melynek során regisztrált alap felhasználónak vagy adminisztrátornak adja ki magát, és így próbál a rendszer felé kéréseket küldeni.
+Előfordulhat, hogy egy alapfelhasználó adminisztrátornak adja ki magát és megpróbálja például más kommentjét vagy CAFF fájlját törölni, holott erre csak adminisztrátoroknak van jogosultsága.
+Egy felhasználó egy másik felhasználónak kiadva magát megpróbálhatja annak személyes adatait módosítani, vagy az ő nevében megjegyzést írni, fájl feltölteni stb.
+Egy támadó, ha hozzáfér a webszerver és az autentikációs szerver közötti hálózathoz, megpróbálhatja megszemélyesíteni valamelyiküket és így kérést intézni a másikhoz.
+#### Hamisítás (tampering)
+Mivel az egyik a rendszer által biztosított funkció a fájlfeltöltés, ezért ez a legkézenfekvőbb módja a hamisításnak. Például CAFF fájlnak álcázva malware is kerülhet így az adatbázisba, mely további támadási lehetőségeket nyithat meg a támadó előtt. A felhasználói adatbázishoz hozzáférve átírhatják a felhasználók adatait, például akár adminisztrátori jogosultsággal is felruházhatnak egy alap felhasználót. A log fájlok megmásításával akár el is fedhetők támadások, így akadályozva a rendszert abban, hogy észleljen egy adott támadást.
+Egy támadó, ha hozzáfér a webszerver és az autentikációs szerver közötti hálózathoz, megpróbálhatja az egymáshoz intézett kéréseit úgy módosítani, hogy egy sikertelen autentikáció sikeresnek hasson.
+#### Tevékenységek  letagadása (repudiation)
+Egy adminisztrátor letagadhatná, hogy törölt egy kommentet vagy egy fájlt. A felhasználó letagadhatná egy fájl feltöltését vagy egy megjegyzés publikálását.
+#### Információ szivárgás (information disclosure)
+Ez a veszély bármilyen adattárolót, adatfolyamot vagy belső folyamatot érinthet. Például mivel a Parser C++ nyelven kerül implementálásra, ezért a memóriahasználatot is a fejlesztők "manuálisan" oldják meg. Hibás memóriahasználat esetén publikusan elérhető adatok közé kerülhetnek szenzitív adatok. Akár a felhasználó és a webszerver közötti kommunikációt is megpróbálhatják lehallgatni (vagy bármelyik másik komponensek közötti párbeszédet).
+#### Szolgáltatás-megtagadás (denial of service)
+A támadó megpróbálhatja leállítani a rendszert, vagy annyi kérést intézni felé, hogy ne tudja kiszolgálni a valós felhasználóit. Utóbbit például úgy próbálhatja meg minél gyorsabban elérni, hogy sosem fejezi be a handshake-et a szerverhez csatlakozáskor, így feleslegesen hosszan életbentartva minden elindított handshake során egy session-t.
+#### Jogosultsági szint emelése (elevation of privilege)
+Például a felhasználói adatbázisban egy felhasználó szerepét meghamisítva egy alap felhasználó adminisztrátori jogosultságokat szerezhet, így elérve a csak adminisztrátoroknak szánt funkciókat.
+A .. ábrán látható belső folyamatokat, az adatbázisokat és a adatfolyamokat információszivárgás veszélyeztetheti.
 
 ## Szükséges biztonsági funkcionalitások
 
