@@ -17,7 +17,8 @@ Jelen részfejezetben felsoroljuk a funkcionális követelményeket bemutatjuk a
 A rendszer Use-case diagrammja az 1.ábrán látható:
 
 
-![image](https://user-images.githubusercontent.com/61625324/194158125-0088ac4b-e9a2-49b5-ba9a-627859b4ed83.png)
+![image](https://user-images.githubusercontent.com/61625324/194158125-0088ac4b-e9a2-49b5-ba9a-627859b4ed83.png) \
+*1. ábra: A rendszer use case diagramja*
 
 ## Biztonsági követelmények
 
@@ -28,7 +29,8 @@ Ebben a fejezetben ismertetjük az alkalmazás biztonsági követelményeit a fu
 * A képekhez fűzött megjegyzéseket a felhasználók is láthatják.
 * A jelszónak megfelelően biztosítottnak kell lennie.                                        // Ez szerintem nem ide tartozik @Bence
 ### Integritás (integrity)
-![image](https://user-images.githubusercontent.com/61625324/194169922-c6d2f1a3-6277-46b8-8c18-8414018e36a6.png)
+![image](https://user-images.githubusercontent.com/61625324/194169922-c6d2f1a3-6277-46b8-8c18-8414018e36a6.png) \
+*2. ábra: A rendszer és környezete*
 
 * Sem felhasználók sem adminisztrátorok nem változtathatnak CAFF file-okat.
 * CAFF file-okat csak az adminisztrátorok törölhetnek. 
@@ -46,6 +48,10 @@ Ebben a fejezetben ismertetjük az alkalmazás biztonsági követelményeit a fu
 ## Threat assessment
 
 ### Asset-ek
+Az alábbi ábrán láthatók a rendszer assetjei, illetve az adatok lehetséges tartalma és útja a rendszer komponensei és szereplői között.
+
+![adatfolyam_abra](https://user-images.githubusercontent.com/101016752/195159178-d6cb4691-575d-443e-ac7b-a1f165eefdb4.PNG)
+*3. ábra: A rendszer adatfolyam ábrája*
 #### Fizikai asset-ek
 Legalább egy szerver gépre lesz szükség, melyen a szoftver fut, de a felhasználók száma akár indokolhatja több szervergép használatát is, illetve a szervergépek által nyújtott szolgáltatások elérhetővé tételéhez hálózati eszközökre is szükség van.
 #### Emberi asset-ek
@@ -77,7 +83,6 @@ Ez a veszély bármilyen adattárolót, adatfolyamot vagy belső folyamatot éri
 A támadó megpróbálhatja leállítani a rendszert, vagy annyi kérést intézni felé, hogy ne tudja kiszolgálni a valós felhasználóit. Utóbbit például úgy próbálhatja meg minél gyorsabban elérni, hogy sosem fejezi be a handshake-et a szerverhez csatlakozáskor, így feleslegesen hosszan életbentartva minden elindított handshake során egy session-t.
 #### Jogosultsági szint emelése (elevation of privilege)
 Például a felhasználói adatbázisban egy felhasználó szerepét meghamisítva egy alap felhasználó adminisztrátori jogosultságokat szerezhet, így elérve a csak adminisztrátoroknak szánt funkciókat.
-A .. ábrán látható belső folyamatokat, az adatbázisokat és a adatfolyamokat információszivárgás veszélyeztetheti.
 
 ## Szükséges biztonsági funkcionalitások
 
@@ -103,7 +108,7 @@ Ennek a megvalósításához szerep alapú autorizációs mechanizmust kell impl
 # Architektúra tervek
 
 ![image](https://user-images.githubusercontent.com/35422187/194508938-478e9ce3-e86c-49eb-98aa-5032cc60e490.png)
-
+*4. ábra: A rendszer komponens diagramja*
 ## A rendszer struktúrája
 
 TODO - Dávid
@@ -112,17 +117,17 @@ TODO - Dávid
 A rendszer use-case-eihez tartozik egy szekvencia leíró szekvencia diagram, ezeken a rendszer magas szintű viselkedése található, így a funkciók részletes megoldása az implementációra van bízva. A rendszerben történő események naplózva vannak, viszont ez explicit nem szerepel az ábrákon, megjegyzésként van megjelenítve a könnyebb átláthatóság érdekében.
 
 ![image](https://user-images.githubusercontent.com/50055926/194429742-d06264e9-51ca-42c1-ad95-4264a1443752.png) \
-Opcionális regisztrációt és belépést ábrázóló szekvencia diagram
+*5. ábra: Opcionális regisztrációt és belépést ábrázóló szekvencia diagram*
 
 A rendszer eléréshez kötelező a regisztráció, így azt biztonsítani kell hogy csak a megfelelő autentikáció után várjon elérhetővé a rendszer. Sikertelen belépés vagy regisztráció után ezt az eseményt jelzi a rendszer.
 
 ![image](https://user-images.githubusercontent.com/50055926/194429947-6bf4dae0-824a-4c92-af6d-5edb455f7f8e.png) \
-Felhasználói szerepkör által elérhető műveletek szekvencia diagramja
+*6. ábra: Felhasználói szerepkör által elérhető műveletek szekvencia diagramja*
 
 A szekvencia diagram ábrázolja az egyszerű felhasználói körrel rendelkező felhasználói interackiót folyamatát. A feltöltés, letöltés, megjegyzés folyamatok hajthatóak végre, viszont mielőtt ez megtörténne a CAFF-rendszer ellenőrzi hogy ezek a jogok ténylegesen megvannak-e. Ha nincsenek akkor a kérések feldolgozása sem indul-el, hasonlóan a következő szekvencia diagramhoz. A műveletel végén visszatér a rendszer az eredménnyel, ami lehet sikeres vagy sikertelen (például feltöltés során nem érvényes a CAFF fájl).
 
 ![image](https://user-images.githubusercontent.com/50055926/194430011-821ad7e5-0116-4a0d-ba71-1583d858521e.png) \
-Adminisztrátor szerepkör által elérhető műveletek szekvencia diagramja
+*7. ábra: Adminisztrátor szerepkör által elérhető műveletek szekvencia diagramja*
 
 A szekvencia diagram az adminisztrátori jogosultsággal elérhető interakciók folyamaátát írja le. Hasonlóan a felhasználói kérésekhez a kérés feldolgozása előtt a rendszer ellenőrzi a jogokat és csak adminisztárori jogokkal indítja el a kérést. Majd a végén az eredményt jelzi a felhasználó felé.
 
