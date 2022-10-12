@@ -104,8 +104,8 @@ Kétféle szerepkört tudunk meghatározni:
 Ennek a megvalósításához szerep alapú autorizációs mechanizmust kell implementálnunk.
 
 # Architektúra tervek
+![image](https://user-images.githubusercontent.com/35422187/195433501-ee570c13-7c63-4118-ac72-d83b3e4c0ea1.png)
 
-![image](https://user-images.githubusercontent.com/35422187/194508938-478e9ce3-e86c-49eb-98aa-5032cc60e490.png)
 *4. ábra: A rendszer komponens diagramja*
 ## A rendszer struktúrája
 A rendszer interfészeinek leírása:
@@ -124,7 +124,7 @@ A felhasználói adatok és CAFF-ok adatbázisa két adatbázis, hogy megfelelő
 
 Az architektúra tervezésénél fontos rendszerhez biztonsági követelmények pontos leírása hogy a későbbi szakaszokban már ezekre fel tudjuk készülni, ezért az architektúra terveket kiegészítettük ezen adatokkal az UMLsec szabványt használva.
 
-![image](https://user-images.githubusercontent.com/50055926/195293817-af6ec3cc-f146-4ac9-bbbc-ae11271e18ef.png)
+![image](https://user-images.githubusercontent.com/35422187/195433735-f6b3cf15-db17-47b0-b50a-6a91c5b49190.png)
 *5. ábra: A rendszer komponens diagramja UMLsec kiegészítésekkel*
 
 A rendszer szempontjából a legfontosabb erőforrásokat a naplók és az adatbázisok jelenik, amit a **<<critical>>** sztereotípiával jeleztünk. A követelmények pontos dokumentációja érdekében tagged-value-kal is elláttuk ezeket. A rendszerben különböző komponensek függenek egymástól, az ezek során felmerülő biztonsági követeleményeket szintén sztereotípiával jeleztünk. A felhasználók felé elérhető interfészeken tagged-value-k jelzik azokat az aspektusokat amikre ügyelni kell az interakció során.
@@ -166,4 +166,3 @@ Másik eszköz az infer ami segít a hibákat ellenőrizni.
 A szerepkörök biztosítása is lényeges figyelmet igényel, így a különböző funkciók elérése tesztelve lesz különböző szerepkörökkel: vendég(nincs belépve), felhasználó adminisztrátor.
 
 A naplózás ellenőrzése is a központban van, itt a tesztelés célja a naplófájlok formátumának ellenőrzése(feldolgozható, kereshető) és a hozzáférés engedélyek megvizsgálása.
-
