@@ -16,8 +16,7 @@ Jelen részfejezetben felsoroljuk a funkcionális követelményeket bemutatjuk a
 
 A rendszer Use-case diagrammja az 1.ábrán látható:
 
-
-![image](https://user-images.githubusercontent.com/61625324/194158125-0088ac4b-e9a2-49b5-ba9a-627859b4ed83.png) \
+![image](https://user-images.githubusercontent.com/50055926/195296485-6348e4fc-5347-4e58-b296-0c1dea5ab3b0.png) \
 *1. ábra: A rendszer use case diagramja*
 
 ## Biztonsági követelmények
