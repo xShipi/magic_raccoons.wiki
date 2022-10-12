@@ -110,8 +110,11 @@ Ennek a megvalósításához szerep alapú autorizációs mechanizmust kell impl
 ![image](https://user-images.githubusercontent.com/35422187/194508938-478e9ce3-e86c-49eb-98aa-5032cc60e490.png)
 *4. ábra: A rendszer komponens diagramja*
 ## A rendszer struktúrája
-
-TODO - Dávid
+A rendszer interfészeinek leírása:
+* **Felhasználói fiók létrehozása:**
+* **Felhasználói fiók létrehozása:**
+* **Felhasználói fiók létrehozása:**
+* **Felhasználói fiók létrehozása:**
 
 ## A rendszer viselkedése
 A rendszer use-case-eihez tartozik egy szekvencia leíró szekvencia diagram, ezeken a rendszer magas szintű viselkedése található, így a funkciók részletes megoldása az implementációra van bízva. A rendszerben történő események naplózva vannak, viszont ez explicit nem szerepel az ábrákon, megjegyzésként van megjelenítve a könnyebb átláthatóság érdekében.
