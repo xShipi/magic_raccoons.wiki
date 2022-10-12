@@ -111,26 +111,41 @@ Ennek a megvalósításához szerep alapú autorizációs mechanizmust kell impl
 *4. ábra: A rendszer komponens diagramja*
 ## A rendszer struktúrája
 A rendszer interfészeinek leírása:
-* **Felhasználói fiók létrehozása:**
-* **Felhasználói fiók létrehozása:**
-* **Felhasználói fiók létrehozása:**
-* **Felhasználói fiók létrehozása:**
+* **Felhasználói fiók létrehozása:** Ezen az interfészen tudják létrehozni a felasználók a sajét fiókjukat.
+* **Bejelentkezés:** Ezen az interfészen ekresztül tudnak a felhasználók belépni a rendszerbe.
+* **Felhasználói adat módosítása:** A felhasznélók ezen az interfészen keresztül képesek az adataik módosítására.
+* **Felhasználói adat lekérdezése:** Ez az interfész szolgál az egyes felhasználóak adatainak lekérdezésére.
+* **Fájl feltöltése:** Ezen az interfészen keresztül lehet új CAFF fájlokat feltölteni a rendszerbe.
+* **Fájl letöltése:** Ezen az interfészen keresztül lehet a CAFF fájlokat letölteni a rendszerből.
+* **Fájl keresése:** A felhasználók ezen az interfészen keresztül tudnak kereseni a különböző CAFF fájlok között.
+* **Fájlhoz megjegyzés hozzáfűzése:** Ez az interfész szolgál arra hogy a felhasználók megjegyzéseket fűzzenek a CAFF fájlokhoz.
+* **Fájl módosítása:** Ezen az interflszen keresztül tudják az adminisztrátorok a CAFF fájlokhoz kapcsolodó adatokat mdósoítani.
+* **Fájl törlése:** Az adminisztrátorok ezen az interfészen keresztül tudják törölni a CAFF fájlokat.
+
+A felhasználói adatok és CAFF-ok adatbázisa két adatbázis, hogy megefelelően el legyenek váasztva egymástól. Ezekhez az adatbázisokhoz külön-külön tartozik egy logikai komponenst ami a szükséges kéréseket végrehajtja. Mivel a CAFF-on végzett műveletek elvégzése előtt a rendszernek figyelembe kell vennie a felhasználói szerepköröket, így a kettő logikai komponensnek kommunikálnia kell egymással, vagyis a CAFF komponens egy meghatározott interfészen keresztül eléri a felhasználók jogköreihez tartozóm és a számára szükséges felhaszháló azonosító adatokat. Hogy a rendszerben történő események utológ is kereshetőek legyenek, esetleg javításai, vagy egyéb okokból, mind a kettő komponens naplózza tevékenyégeit.
+
+Az architektúra tervezésénel fontos rendszerhez biztonsági követelmények pontos leírása hogy a későbbi szakaszokban már ezekre fel tudjuk készülni, ezért az architektúra terveket kiegészítettük ezen adatokkal az UMLsec szabványt használva.
+
+![image](https://user-images.githubusercontent.com/50055926/195293817-af6ec3cc-f146-4ac9-bbbc-ae11271e18ef.png)
+*5. ábra: A rendszer komponens diagramja UMLsec kiegészítesekkel*
+
+A rendszer szempontjéból a legfontosabb erőforrásokat a naplók és az adatbázisok jelenik, amit a **<<critical>>** sztereotípiával jeleztünk. A követelemények pontos dokumentációja érdekében tagged-value-kal is ellátuk ezeket. A rendszerben különböző komponensek függenek egymástól, az ezek során felmerülő bizontsági követeleményeket szintén sztereotípiával jeleztünk. A felhasználók felé elérhető interfészeken tagged-value-k jelzik azokat az aspektusokat amikre ügyelni kell az interakció során.
 
 ## A rendszer viselkedése
 A rendszer use-case-eihez tartozik egy szekvencia leíró szekvencia diagram, ezeken a rendszer magas szintű viselkedése található, így a funkciók részletes megoldása az implementációra van bízva. A rendszerben történő események naplózva vannak, viszont ez explicit nem szerepel az ábrákon, megjegyzésként van megjelenítve a könnyebb átláthatóság érdekében.
 
 ![image](https://user-images.githubusercontent.com/50055926/194429742-d06264e9-51ca-42c1-ad95-4264a1443752.png) \
-*5. ábra: Opcionális regisztrációt és belépést ábrázóló szekvencia diagram*
+*6. ábra: Opcionális regisztrációt és belépést ábrázóló szekvencia diagram*
 
 A rendszer eléréshez kötelező a regisztráció, így azt biztonsítani kell hogy csak a megfelelő autentikáció után várjon elérhetővé a rendszer. Sikertelen belépés vagy regisztráció után ezt az eseményt jelzi a rendszer.
 
 ![image](https://user-images.githubusercontent.com/50055926/194429947-6bf4dae0-824a-4c92-af6d-5edb455f7f8e.png) \
-*6. ábra: Felhasználói szerepkör által elérhető műveletek szekvencia diagramja*
+*7. ábra: Felhasználói szerepkör által elérhető műveletek szekvencia diagramja*
 
 A szekvencia diagram ábrázolja az egyszerű felhasználói körrel rendelkező felhasználói interackiót folyamatát. A feltöltés, letöltés, megjegyzés folyamatok hajthatóak végre, viszont mielőtt ez megtörténne a CAFF-rendszer ellenőrzi hogy ezek a jogok ténylegesen megvannak-e. Ha nincsenek akkor a kérések feldolgozása sem indul-el, hasonlóan a következő szekvencia diagramhoz. A műveletel végén visszatér a rendszer az eredménnyel, ami lehet sikeres vagy sikertelen (például feltöltés során nem érvényes a CAFF fájl).
 
 ![image](https://user-images.githubusercontent.com/50055926/194430011-821ad7e5-0116-4a0d-ba71-1583d858521e.png) \
-*7. ábra: Adminisztrátor szerepkör által elérhető műveletek szekvencia diagramja*
+*8. ábra: Adminisztrátor szerepkör által elérhető műveletek szekvencia diagramja*
 
 A szekvencia diagram az adminisztrátori jogosultsággal elérhető interakciók folyamaátát írja le. Hasonlóan a felhasználói kérésekhez a kérés feldolgozása előtt a rendszer ellenőrzi a jogokat és csak adminisztárori jogokkal indítja el a kérést. Majd a végén az eredményt jelzi a felhasználó felé.
 
