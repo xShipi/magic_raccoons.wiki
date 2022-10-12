@@ -5,13 +5,13 @@ Ebben a fejezetben összefoglaljuk a webshoppal kapcsolatos követelményeket. A
 ## Funkcionális követelmények
 
 Jelen részfejezetben felsoroljuk a funkcionális követelményeket bemutatjuk a rendszer Use-case diagramját, melyen minden követelmény megtalálható. A rendszer felhasználóit két csoportba soroljuk. A felhasználók csoportjába tartoznak a hagyományos vásárlók, az adminisztrátorok pedig az alkalmazás üzemeltetéséért felelnek. A webshop finomított funkcionális követelményei a következők:
-1. A falhasználóknak tudniuk kell regisztrálni.
+1. A felhasználóknak tudniuk kell regisztrálni.
 1. A felhasználóknak tudniuk kell bejelentkezni.
 1. A felhasználóknak tudniuk kell CAFF file-okat feltölteniük.
 1. A felhasználóknak tudniuk kell CAFF file-okat letölteniük.
 1. A felhasználóknak tudniuk kell CAFF file-okat böngészniük, nézegetniük, keresniük.
 1. A felhasználóknak tudniuk kell CAFF file-okhoz megjegyzést hozzáfűzniük.
-1. A rendszer adminisztrátorainak tudniuk kell a képekhez fűzzött megjegyzéseket módosítaniuk.
+1. A rendszer adminisztrátorainak tudniuk kell a képekhez fűzött megjegyzéseket módosítaniuk.
 1. A rendszer adminisztrátorainak tudniuk kell a képeket törölniük.
 
 A rendszer Use-case diagrammja az 1.ábrán látható:
@@ -26,7 +26,6 @@ Ebben a fejezetben ismertetjük az alkalmazás biztonsági követelményeit a fu
 * A felhasználók csak a saját személyes adatait láthatják.
 * A CAFF és CIFF file-ok adatait a felhasználók nem láthatják.
 * A képekhez fűzött megjegyzéseket a felhasználók is láthatják.
-* A jelszónak megfelelően biztosítottnak kell lennie.                                        // Ez szerintem nem ide tartozik @Bence
 ### Integritás (integrity)
 ![image](https://user-images.githubusercontent.com/61625324/194169922-c6d2f1a3-6277-46b8-8c18-8414018e36a6.png) \
 *2. ábra: A rendszer és környezete*
@@ -79,7 +78,7 @@ Egy adminisztrátor letagadhatná, hogy törölt egy kommentet vagy egy fájlt. 
 #### Információ szivárgás (information disclosure)
 Ez a veszély bármilyen adattárolót, adatfolyamot vagy belső folyamatot érinthet. Például mivel a Parser C++ nyelven kerül implementálásra, ezért a memóriahasználatot is a fejlesztők "manuálisan" oldják meg. Hibás memóriahasználat esetén publikusan elérhető adatok közé kerülhetnek szenzitív adatok. Akár a felhasználó és a webszerver közötti kommunikációt is megpróbálhatják lehallgatni (vagy bármelyik másik komponensek közötti párbeszédet).
 #### Szolgáltatás-megtagadás (denial of service)
-A támadó megpróbálhatja leállítani a rendszert, vagy annyi kérést intézni felé, hogy ne tudja kiszolgálni a valós felhasználóit. Utóbbit például úgy próbálhatja meg minél gyorsabban elérni, hogy sosem fejezi be a handshake-et a szerverhez csatlakozáskor, így feleslegesen hosszan életbentartva minden elindított handshake során egy session-t.
+A támadó megpróbálhatja leállítani a rendszert, vagy annyi kérést intézni felé, hogy ne tudja kiszolgálni a valós felhasználóit. Utóbbit például úgy próbálhatja meg minél gyorsabban elérni, hogy sosem fejezi be a handshake-et a szerverhez csatlakozáskor, így feleslegesen hosszan életben tartva minden elindított handshake során egy session-t.
 #### Jogosultsági szint emelése (elevation of privilege)
 Például a felhasználói adatbázisban egy felhasználó szerepét meghamisítva egy alap felhasználó adminisztrátori jogosultságokat szerezhet, így elérve a csak adminisztrátoroknak szánt funkciókat.
 
@@ -110,61 +109,61 @@ Ennek a megvalósításához szerep alapú autorizációs mechanizmust kell impl
 *4. ábra: A rendszer komponens diagramja*
 ## A rendszer struktúrája
 A rendszer interfészeinek leírása:
-* **Felhasználói fiók létrehozása:** Ezen az interfészen tudják létrehozni a felasználók a sajét fiókjukat.
-* **Bejelentkezés:** Ezen az interfészen ekresztül tudnak a felhasználók belépni a rendszerbe.
-* **Felhasználói adat módosítása:** A felhasznélók ezen az interfészen keresztül képesek az adataik módosítására.
+* **Felhasználói fiók létrehozása:** Ezen az interfészen tudják létrehozni a felhasználók a saját fiókjukat.
+* **Bejelentkezés:** Ezen az interfészen keresztül tudnak a felhasználók belépni a rendszerbe.
+* **Felhasználói adat módosítása:** A felhasználók ezen az interfészen keresztül képesek az adataik módosítására.
 * **Felhasználói adat lekérdezése:** Ez az interfész szolgál az egyes felhasználóak adatainak lekérdezésére.
 * **Fájl feltöltése:** Ezen az interfészen keresztül lehet új CAFF fájlokat feltölteni a rendszerbe.
 * **Fájl letöltése:** Ezen az interfészen keresztül lehet a CAFF fájlokat letölteni a rendszerből.
-* **Fájl keresése:** A felhasználók ezen az interfészen keresztül tudnak kereseni a különböző CAFF fájlok között.
+* **Fájl keresése:** A felhasználók ezen az interfészen keresztül tudnak keresni a különböző CAFF fájlok között.
 * **Fájlhoz megjegyzés hozzáfűzése:** Ez az interfész szolgál arra hogy a felhasználók megjegyzéseket fűzzenek a CAFF fájlokhoz.
-* **Fájl módosítása:** Ezen az interflszen keresztül tudják az adminisztrátorok a CAFF fájlokhoz kapcsolodó adatokat mdósoítani.
+* **Fájl módosítása:** Ezen az interfészen keresztül tudják az adminisztrátorok a CAFF fájlokhoz kapcsolódó adatokat módosítani.
 * **Fájl törlése:** Az adminisztrátorok ezen az interfészen keresztül tudják törölni a CAFF fájlokat.
 
-A felhasználói adatok és CAFF-ok adatbázisa két adatbázis, hogy megefelelően el legyenek váasztva egymástól. Ezekhez az adatbázisokhoz külön-külön tartozik egy logikai komponenst ami a szükséges kéréseket végrehajtja. Mivel a CAFF-on végzett műveletek elvégzése előtt a rendszernek figyelembe kell vennie a felhasználói szerepköröket, így a kettő logikai komponensnek kommunikálnia kell egymással, vagyis a CAFF komponens egy meghatározott interfészen keresztül eléri a felhasználók jogköreihez tartozóm és a számára szükséges felhaszháló azonosító adatokat. Hogy a rendszerben történő események utológ is kereshetőek legyenek, esetleg javításai, vagy egyéb okokból, mind a kettő komponens naplózza tevékenyégeit.
+A felhasználói adatok és CAFF-ok adatbázisa két adatbázis, hogy megfelelően el legyenek választva egymástól. Ezekhez az adatbázisokhoz külön-külön tartozik egy logikai komponenst ami a szükséges kéréseket végrehajtja. Mivel a CAFF-on végzett műveletek elvégzése előtt a rendszernek figyelembe kell vennie a felhasználói szerepköröket, így a kettő logikai komponensnek kommunikálnia kell egymással, vagyis a CAFF komponens egy meghatározott interfészen keresztül eléri a felhasználók jogköreihez tartozóm és a számára szükséges felhasználó azonosító adatokat. Hogy a rendszerben történő események utólag is kereshetőek legyenek, esetleg javításai, vagy egyéb okokból, mind a kettő komponens naplózza tevékenységeit.
 
-Az architektúra tervezésénel fontos rendszerhez biztonsági követelmények pontos leírása hogy a későbbi szakaszokban már ezekre fel tudjuk készülni, ezért az architektúra terveket kiegészítettük ezen adatokkal az UMLsec szabványt használva.
+Az architektúra tervezésénél fontos rendszerhez biztonsági követelmények pontos leírása hogy a későbbi szakaszokban már ezekre fel tudjuk készülni, ezért az architektúra terveket kiegészítettük ezen adatokkal az UMLsec szabványt használva.
 
 ![image](https://user-images.githubusercontent.com/50055926/195293817-af6ec3cc-f146-4ac9-bbbc-ae11271e18ef.png)
-*5. ábra: A rendszer komponens diagramja UMLsec kiegészítesekkel*
+*5. ábra: A rendszer komponens diagramja UMLsec kiegészítésekkel*
 
-A rendszer szempontjéból a legfontosabb erőforrásokat a naplók és az adatbázisok jelenik, amit a **<<critical>>** sztereotípiával jeleztünk. A követelemények pontos dokumentációja érdekében tagged-value-kal is ellátuk ezeket. A rendszerben különböző komponensek függenek egymástól, az ezek során felmerülő bizontsági követeleményeket szintén sztereotípiával jeleztünk. A felhasználók felé elérhető interfészeken tagged-value-k jelzik azokat az aspektusokat amikre ügyelni kell az interakció során.
+A rendszer szempontjából a legfontosabb erőforrásokat a naplók és az adatbázisok jelenik, amit a **<<critical>>** sztereotípiával jeleztünk. A követelmények pontos dokumentációja érdekében tagged-value-kal is elláttuk ezeket. A rendszerben különböző komponensek függenek egymástól, az ezek során felmerülő biztonsági követeleményeket szintén sztereotípiával jeleztünk. A felhasználók felé elérhető interfészeken tagged-value-k jelzik azokat az aspektusokat amikre ügyelni kell az interakció során.
 
 ## A rendszer viselkedése
 A rendszer use-case-eihez tartozik egy szekvencia leíró szekvencia diagram, ezeken a rendszer magas szintű viselkedése található, így a funkciók részletes megoldása az implementációra van bízva. A rendszerben történő események naplózva vannak, viszont ez explicit nem szerepel az ábrákon, megjegyzésként van megjelenítve a könnyebb átláthatóság érdekében.
 
 ![image](https://user-images.githubusercontent.com/50055926/194429742-d06264e9-51ca-42c1-ad95-4264a1443752.png) \
-*6. ábra: Opcionális regisztrációt és belépést ábrázóló szekvencia diagram*
+*6. ábra: Opcionális regisztrációt és belépést ábrázoló szekvencia diagram*
 
-A rendszer eléréshez kötelező a regisztráció, így azt biztonsítani kell hogy csak a megfelelő autentikáció után várjon elérhetővé a rendszer. Sikertelen belépés vagy regisztráció után ezt az eseményt jelzi a rendszer.
+A rendszer eléréshez kötelező a regisztráció, így azt biztosítani kell hogy csak a megfelelő autentikáció után várjon elérhetővé a rendszer. Sikertelen belépés vagy regisztráció után ezt az eseményt jelzi a rendszer.
 
 ![image](https://user-images.githubusercontent.com/50055926/194429947-6bf4dae0-824a-4c92-af6d-5edb455f7f8e.png) \
 *7. ábra: Felhasználói szerepkör által elérhető műveletek szekvencia diagramja*
 
-A szekvencia diagram ábrázolja az egyszerű felhasználói körrel rendelkező felhasználói interackiót folyamatát. A feltöltés, letöltés, megjegyzés folyamatok hajthatóak végre, viszont mielőtt ez megtörténne a CAFF-rendszer ellenőrzi hogy ezek a jogok ténylegesen megvannak-e. Ha nincsenek akkor a kérések feldolgozása sem indul-el, hasonlóan a következő szekvencia diagramhoz. A műveletel végén visszatér a rendszer az eredménnyel, ami lehet sikeres vagy sikertelen (például feltöltés során nem érvényes a CAFF fájl).
+A szekvencia diagram ábrázolja az egyszerű felhasználói körrel rendelkező felhasználói interakciót folyamatát. A feltöltés, letöltés, megjegyzés folyamatok hajthatóak végre, viszont mielőtt ez megtörténne a CAFF-rendszer ellenőrzi hogy ezek a jogok ténylegesen megvannak-e. Ha nincsenek akkor a kérések feldolgozása sem indul-el, hasonlóan a következő szekvencia diagramhoz. A műveletek végén visszatér a rendszer az eredménnyel, ami lehet sikeres vagy sikertelen (például feltöltés során nem érvényes a CAFF fájl).
 
 ![image](https://user-images.githubusercontent.com/50055926/194430011-821ad7e5-0116-4a0d-ba71-1583d858521e.png) \
 *8. ábra: Adminisztrátor szerepkör által elérhető műveletek szekvencia diagramja*
 
-A szekvencia diagram az adminisztrátori jogosultsággal elérhető interakciók folyamaátát írja le. Hasonlóan a felhasználói kérésekhez a kérés feldolgozása előtt a rendszer ellenőrzi a jogokat és csak adminisztárori jogokkal indítja el a kérést. Majd a végén az eredményt jelzi a felhasználó felé.
+A szekvencia diagram az adminisztrátori jogosultsággal elérhető interakciók folyamatábrát írja le. Hasonlóan a felhasználói kérésekhez a kérés feldolgozása előtt a rendszer ellenőrzi a jogokat és csak adminisztárori jogokkal indítja el a kérést. Majd a végén az eredményt jelzi a felhasználó felé.
 
 # Tesztelési tervek
 
 ## Funkcionalitás
 
-A funkcionalitás teszteléséhez az egyik választott eszköz a Unit tesztek, hogy a megfelelő moduluk az elvárt szolgáltatásokat biztosítsák.
+A funkcionalitás teszteléséhez az egyik választott eszköz a Unit tesztek, hogy a megfelelő modulok az elvárt szolgáltatásokat biztosítsák.
 
-Másik eszköz az e2e tesztelés melyben az egész rendszer funkcionaltását teszteljük manuálisan vagy automatikusan.
+Másik eszköz az e2e tesztelés melyben az egész rendszer funkcionalitását teszteljük manuálisan vagy automatikusan.
 
 ## Biztonsági
-Biztonsági tesztelésben segítségül vesszük a már létező statikus kódellenörző programokat hogy kiszűrjük a tipikus, gyakori hibákat a fejlesztés során.
-Egyik ilyen eszköz a Sonarlint ami beépül a fejlesztő környzetekbe, vagy futtatható magában is.
+Biztonsági tesztelésben segítségül vesszük a már létező statikus kódellenőrző programokat hogy kiszűrjük a tipikus, gyakori hibákat a fejlesztés során.
+Egyik ilyen eszköz a Sonarlint ami beépül a fejlesztő környezetekbe, vagy futtatható magában is.
 
-Az alkalmazás kritikus része a CAFF feldolgó ezért ennek az ellenőrzéséhez több eszközt is használni fogunk a Sonarlint-en kívül.
-Mivel ebben a modulban nincs garbage collector, így a memórakezelésre figyleni kell a hibákat kiszőrni, ezért a memórakezelést vargrind-et fogunk használni.
-Másik eszköz az infer ami segít a hibákat ellenőrízni.
+Az alkalmazás kritikus része a CAFF feldolgozó ezért ennek az ellenőrzéséhez több eszközt is használni fogunk a Sonarlint-en kívül.
+Mivel ebben a modulban nincs garbage collector, így a memóriakezelésre figyelni kell a hibákat kiszűrni, ezért a memóriakezelést valgrind-et fogunk használni.
+Másik eszköz az infer ami segít a hibákat ellenőrizni.
 
-A szerepkörök biztosítása is lényeges figyelmet igényel, így a különböző funciók elérése tesztelve lesz különböző szerepkörökkel: vendég(nincs belépve), felhasználó adminisztrátor.
+A szerepkörök biztosítása is lényeges figyelmet igényel, így a különböző funkciók elérése tesztelve lesz különböző szerepkörökkel: vendég(nincs belépve), felhasználó adminisztrátor.
 
-A naplózás ellenörzése is a központban van, itt a tesztelés célja a naplófájlok formátumának ellenőrzése(feldolgozható, kereshető) és a hozzáférés engedélyek megvizsgálása.
+A naplózás ellenőrzése is a központban van, itt a tesztelés célja a naplófájlok formátumának ellenőrzése(feldolgozható, kereshető) és a hozzáférés engedélyek megvizsgálása.
 
