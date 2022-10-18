@@ -159,10 +159,12 @@ Másik eszköz az e2e tesztelés melyben az egész rendszer funkcionalitását t
 Biztonsági tesztelésben segítségül vesszük a már létező statikus kódellenőrző programokat hogy kiszűrjük a tipikus, gyakori hibákat a fejlesztés során.
 Egyik ilyen eszköz a Sonarlint ami beépül a fejlesztő környezetekbe, vagy futtatható magában is.
 
-Az alkalmazás kritikus része a CAFF feldolgozó ezért ennek az ellenőrzéséhez több eszközt is használni fogunk a Sonarlint-en kívül.
-Mivel ebben a modulban nincs garbage collector, így a memóriakezelésre figyelni kell a hibákat kiszűrni, ezért a memóriakezelést valgrind-et fogunk használni.
-Másik eszköz az infer ami segít a hibákat ellenőrizni.
+A statikus kódelemzők sokszor képesek betartani kódolási konveciókat (Coding Standard), és kód stílusokat (Coding style) is. Ezekre platform specifikus eszközöket válaszottunk az általános Sonarlint ajánlások mellett. A webes felület-en azt a feladatot ESLint végzi el, melyben az alapértelmezett ajánlásokat fogjuk használni, kiegészítve kód formázási szabályokkal, míg Pythonban a pep8 könyvtárat fogjuk használlni, a PEP8 szabvánnyal.
 
-A szerepkörök biztosítása is lényeges figyelmet igényel, így a különböző funkciók elérése tesztelve lesz különböző szerepkörökkel: vendég(nincs belépve), felhasználó adminisztrátor.
+Az alkalmazás kritikus része a CAFF feldolgozó ezért ennek az ellenőrzéséhez több eszközt is használni fogunk a Sonarlint-en kívül.
+Mivel ebben a modulban nincs garbage collector, így a memóriakezelésre figyelni kell, a hibákat minnél hamarabb kiszűrni, ezért a memóriakezelést valgrind-el fogjuk ellenőrízni.
+Másik eszköz az infer ami segíthet a hibák hamarabbi megtalálásában.
+
+A szerepkörök biztosítása is lényeges figyelmet igényel, így a különböző funkciók elérése tesztelve lesz különböző szerepkörökkel: vendég(nincs belépve), felhasználó, adminisztrátor.
 
 A naplózás ellenőrzése is a központban van, itt a tesztelés célja a naplófájlok formátumának ellenőrzése(feldolgozható, kereshető) és a hozzáférés engedélyek megvizsgálása.
