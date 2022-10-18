@@ -104,27 +104,27 @@ Kétféle szerepkört tudunk meghatározni:
 Ennek a megvalósításához szerep alapú autorizációs mechanizmust kell implementálnunk.
 
 # Architektúra tervek
-![image](https://user-images.githubusercontent.com/35422187/195433501-ee570c13-7c63-4118-ac72-d83b3e4c0ea1.png)
-
+![image](https://user-images.githubusercontent.com/50055926/196441468-0b85d31f-4a12-4c42-899c-b4e18773d0d9.png)
 *4. ábra: A rendszer komponens diagramja*
+
 ## A rendszer struktúrája
 A rendszer interfészeinek leírása:
 * **Felhasználói fiók létrehozása:** Ezen az interfészen tudják létrehozni a felhasználók a saját fiókjukat.
 * **Bejelentkezés:** Ezen az interfészen keresztül tudnak a felhasználók belépni a rendszerbe.
 * **Felhasználói adat módosítása:** A felhasználók ezen az interfészen keresztül képesek az adataik módosítására.
 * **Felhasználói adat lekérdezése:** Ez az interfész szolgál az egyes felhasználóak adatainak lekérdezésére.
-* **Fájl feltöltése:** Ezen az interfészen keresztül lehet új CAFF fájlokat feltölteni a rendszerbe.
-* **Fájl letöltése:** Ezen az interfészen keresztül lehet a CAFF fájlokat letölteni a rendszerből.
-* **Fájl keresése:** A felhasználók ezen az interfészen keresztül tudnak keresni a különböző CAFF fájlok között.
-* **Fájlhoz megjegyzés hozzáfűzése:** Ez az interfész szolgál arra hogy a felhasználók megjegyzéseket fűzzenek a CAFF fájlokhoz.
-* **Fájl módosítása:** Ezen az interfészen keresztül tudják az adminisztrátorok a CAFF fájlokhoz kapcsolódó adatokat módosítani.
-* **Fájl törlése:** Az adminisztrátorok ezen az interfészen keresztül tudják törölni a CAFF fájlokat.
+* **CAFFfeltöltése:** Ezen az interfészen keresztül lehet új CAFF fájlokat feltölteni a rendszerbe.
+* **CAFF letöltése:** Ezen az interfészen keresztül lehet a CAFF fájlokat letölteni a rendszerből.
+* **CAFF keresése:** A felhasználók ezen az interfészen keresztül tudnak keresni a különböző CAFF fájlok között.
+* **CAFF-hoz megjegyzés hozzáfűzése:** Ez az interfész szolgál arra hogy a felhasználók megjegyzéseket fűzzenek a CAFF fájlokhoz.
+* **CAFF módosítása:** Ezen az interfészen keresztül tudják az adminisztrátorok a CAFF fájlokhoz kapcsolódó adatokat módosítani.
+* **CAFF törlése:** Az adminisztrátorok ezen az interfészen keresztül tudják törölni a CAFF fájlokat.
 
-A felhasználói adatok és CAFF-ok adatbázisa két adatbázis, hogy megfelelően el legyenek választva egymástól. Ezekhez az adatbázisokhoz külön-külön tartozik egy logikai komponenst ami a szükséges kéréseket végrehajtja. Mivel a CAFF-on végzett műveletek elvégzése előtt a rendszernek figyelembe kell vennie a felhasználói szerepköröket, így a kettő logikai komponensnek kommunikálnia kell egymással, vagyis a CAFF komponens egy meghatározott interfészen keresztül eléri a felhasználók jogköreihez tartozóm és a számára szükséges felhasználó azonosító adatokat. Hogy a rendszerben történő események utólag is kereshetőek legyenek, esetleg javításai, vagy egyéb okokból, mind a kettő komponens naplózza tevékenységeit.
+A felhasználói adatok és CAFF-ok adatbázisa két adatbázis, hogy megfelelően el legyenek választva egymástól. Ezekhez az adatbázisokhoz külön-külön tartozik egy logikai komponenst ami a szükséges kéréseket végrehajtja. Mivel a CAFF-on végzett műveletek elvégzése előtt a rendszernek figyelembe kell vennie a felhasználói szerepköröket, így a kettő logikai komponensnek kommunikálnia kell egymással, vagyis a CAFF komponens egy meghatározott interfészen keresztül eléri a felhasználók jogköreihez tartozó és a számára szükséges felhasználó azonosító adatokat. A CAFF kezelő a feltöltött CAFF-ok feldolgozását a CAFF-parser komponens segítségével végzi el, aminek a feladata például az előnézeti kép létrehozása, metadatok kiolvasása, megfelelő formátum ellenőrzése. Miután ezek megtörténtek és érvényes a CAFF, akkor eltárololásra kerül az adatbázisba a kinyert adatokkal. Annak érdekében hogy, a rendszerben történő események utólag is kereshetőek legyenek, esetleg javítási, ellenőrzési vagy egyéb okokból, mind a kettő fő logikai komponens naplózza tevékenységeit.
 
 Az architektúra tervezésénél fontos rendszerhez biztonsági követelmények pontos leírása hogy a későbbi szakaszokban már ezekre fel tudjuk készülni, ezért az architektúra terveket kiegészítettük ezen adatokkal az UMLsec szabványt használva.
 
-![image](https://user-images.githubusercontent.com/35422187/195433735-f6b3cf15-db17-47b0-b50a-6a91c5b49190.png)
+![image](https://user-images.githubusercontent.com/50055926/196441633-b3b0b8ab-646a-4daf-b475-ba5429c9cbcf.png)
 *5. ábra: A rendszer komponens diagramja UMLsec kiegészítésekkel*
 
 A rendszer szempontjából a legfontosabb erőforrásokat a naplók és az adatbázisok jelenik, amit a **<<critical>>** sztereotípiával jeleztünk. A követelmények pontos dokumentációja érdekében tagged-value-kal is elláttuk ezeket. A rendszerben különböző komponensek függenek egymástól, az ezek során felmerülő biztonsági követeleményeket szintén sztereotípiával jeleztünk. A felhasználók felé elérhető interfészeken tagged-value-k jelzik azokat az aspektusokat amikre ügyelni kell az interakció során.
