@@ -137,10 +137,10 @@ A rendszer use-case-eihez tartozik egy szekvencia leíró szekvencia diagram, ez
 
 A rendszer eléréshez kötelező a regisztráció, így azt biztosítani kell hogy csak a megfelelő autentikáció után várjon elérhetővé a rendszer. Sikertelen belépés vagy regisztráció után ezt az eseményt jelzi a rendszer.
 
-![image](https://user-images.githubusercontent.com/50055926/194429947-6bf4dae0-824a-4c92-af6d-5edb455f7f8e.png) \
+![image](https://user-images.githubusercontent.com/50055926/196455314-ce3d490b-2f0f-4650-b54f-305d22683ff8.png) \
 *7. ábra: Felhasználói szerepkör által elérhető műveletek szekvencia diagramja*
 
-A szekvencia diagram ábrázolja az egyszerű felhasználói körrel rendelkező felhasználói interakciót folyamatát. A feltöltés, letöltés, megjegyzés folyamatok hajthatóak végre, viszont mielőtt ez megtörténne a CAFF-rendszer ellenőrzi hogy ezek a jogok ténylegesen megvannak-e. Ha nincsenek akkor a kérések feldolgozása sem indul-el, hasonlóan a következő szekvencia diagramhoz. A műveletek végén visszatér a rendszer az eredménnyel, ami lehet sikeres vagy sikertelen (például feltöltés során nem érvényes a CAFF fájl).
+A szekvencia diagram ábrázolja az egyszerű felhasználói körrel rendelkező felhasználói interakciót folyamatát. A keresés, letöltés, megjegyzés folyamatok végrehajtása hasonló, ezért egy szekvencia diagramon lettek ábrázolva. Első lépésként a CAFF-rendszer ellenőrzi hogy ezek a jogok ténylegesen megvannak-e. Ha nincsenek akkor a kérések feldolgozása sem indul-el, hasonlóan a következő szekvencia diagramhoz. A műveletek végén visszatér a rendszer az eredménnyel, ami lehet sikeres vagy sikertelen (például feltöltés során nem érvényes a CAFF fájl, lekérdezni kívánt CAFF fájl nem található).
 
 ![image](https://user-images.githubusercontent.com/50055926/194430011-821ad7e5-0116-4a0d-ba71-1583d858521e.png) \
 *8. ábra: Adminisztrátor szerepkör által elérhető műveletek szekvencia diagramja*
