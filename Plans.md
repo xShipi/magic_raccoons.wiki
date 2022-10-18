@@ -137,15 +137,20 @@ A rendszer use-case-eihez tartozik egy szekvencia leíró szekvencia diagram, ez
 
 A rendszer eléréshez kötelező a regisztráció, így azt biztosítani kell hogy csak a megfelelő autentikáció után várjon elérhetővé a rendszer. Sikertelen belépés vagy regisztráció után ezt az eseményt jelzi a rendszer.
 
+![image](https://user-images.githubusercontent.com/50055926/196462315-751492c1-5b70-47f7-b9a7-92d28dd9aebb.png)
+*7. ábra: CAFF feltöltés szekvencia diagramja*
+
+A CAFF feltöltés során a felhasználói jogok ellenörzése után első lépésben a CAFF-parser feldolgozza a fájlt, és az eredményt visszadja. Ha a CAFF jó formátumú, akkor az adatbézisba is lementésre kerülne kaz adatok a fájllal. Ha érvénytelen a CAFF akkor ez az esemény naplózásra kerül és a felhasználó kap visszajelzést hogy sikertelen volt az interakció.
+
 ![image](https://user-images.githubusercontent.com/50055926/196455314-ce3d490b-2f0f-4650-b54f-305d22683ff8.png) \
-*7. ábra: Felhasználói szerepkör által elérhető műveletek szekvencia diagramja*
+*8. ábra: Felhasználói szerepkör által elérhető többi művelet szekvencia diagramja*
 
 A szekvencia diagram ábrázolja az egyszerű felhasználói körrel rendelkező felhasználói interakciót folyamatát. A keresés, letöltés, megjegyzés folyamatok végrehajtása hasonló, ezért egy szekvencia diagramon lettek ábrázolva. Első lépésként a CAFF-rendszer ellenőrzi hogy ezek a jogok ténylegesen megvannak-e. Ha nincsenek akkor a kérések feldolgozása sem indul-el, hasonlóan a következő szekvencia diagramhoz. A műveletek végén visszatér a rendszer az eredménnyel, ami lehet sikeres vagy sikertelen (például feltöltés során nem érvényes a CAFF fájl, lekérdezni kívánt CAFF fájl nem található).
 
 ![image](https://user-images.githubusercontent.com/50055926/194430011-821ad7e5-0116-4a0d-ba71-1583d858521e.png) \
-*8. ábra: Adminisztrátor szerepkör által elérhető műveletek szekvencia diagramja*
+*9. ábra: Adminisztrátor szerepkör által elérhető műveletek szekvencia diagramja*
 
-A szekvencia diagram az adminisztrátori jogosultsággal elérhető interakciók folyamatábrát írja le. Az interakciók kezelése megegyezik a felhasználói kérésekével, viszont a jogok ellenőrzése máshogy történik, ezt szemlélteti a diagram(az interackiót kezelő megegyező részek le lettek egyszerűsítve). Jogosultságot igénylő kérés feldolgozása előtt a rendszer ellenőrzi a jogokat és csak adminisztárori jogokkal indítja el a kérést, majd a végén az eredményt jelzi a felhasználó felé.
+A szekvencia diagram az adminisztrátori jogosultsággal elérhető interakciók folyamatábrát írja le. Az interakciók kezelése megegyezik a felhasználói kérésekével, viszont a jogok ellenőrzése máshogy történik, ezt szemlélteti a diagram(az interakciót kezelő megegyező részek le lettek egyszerűsítve). Jogosultságot igénylő kérés feldolgozása előtt a rendszer ellenőrzi a jogokat és csak adminisztárori jogokkal indítja el a kérést, majd a végén az eredményt jelzi a felhasználó felé.
 
 # Tesztelési tervek
 
