@@ -124,7 +124,7 @@ A felhasználói adatok és CAFF-ok adatbázisa két adatbázis, hogy megfelelő
 
 Az architektúra tervezésénél fontos rendszerhez biztonsági követelmények pontos leírása hogy a későbbi szakaszokban már ezekre fel tudjuk készülni, ezért az architektúra terveket kiegészítettük ezen adatokkal az UMLsec szabványt használva.
 
-![image](https://user-images.githubusercontent.com/50055926/196441633-b3b0b8ab-646a-4daf-b475-ba5429c9cbcf.png)
+![image](https://user-images.githubusercontent.com/50055926/196464467-1a505ca2-df90-423e-ac99-6df0a28e736d.png)
 *5. ábra: A rendszer komponens diagramja UMLsec kiegészítésekkel*
 
 A rendszer szempontjából a legfontosabb erőforrásokat a naplók és az adatbázisok jelenik, amit a **<<critical>>** sztereotípiával jeleztünk. A követelmények pontos dokumentációja érdekében tagged-value-kal is elláttuk ezeket. A rendszerben különböző komponensek függenek egymástól, az ezek során felmerülő biztonsági követeleményeket szintén sztereotípiával jeleztünk. A felhasználók felé elérhető interfészeken tagged-value-k jelzik azokat az aspektusokat amikre ügyelni kell az interakció során.
@@ -137,7 +137,7 @@ A rendszer use-case-eihez tartozik egy szekvencia leíró szekvencia diagram, ez
 
 A rendszer eléréshez kötelező a regisztráció, így azt biztosítani kell hogy csak a megfelelő autentikáció után várjon elérhetővé a rendszer. Sikertelen belépés vagy regisztráció után ezt az eseményt jelzi a rendszer.
 
-![image](https://user-images.githubusercontent.com/50055926/196462315-751492c1-5b70-47f7-b9a7-92d28dd9aebb.png)
+![image](https://user-images.githubusercontent.com/50055926/196462315-751492c1-5b70-47f7-b9a7-92d28dd9aebb.png) \
 *7. ábra: CAFF feltöltés szekvencia diagramja*
 
 A CAFF feltöltés során a felhasználói jogok ellenörzése után első lépésben a CAFF-parser feldolgozza a fájlt, és az eredményt visszadja. Ha a CAFF jó formátumú, akkor az adatbézisba is lementésre kerülne kaz adatok a fájllal. Ha érvénytelen a CAFF akkor ez az esemény naplózásra kerül és a felhasználó kap visszajelzést hogy sikertelen volt az interakció.
