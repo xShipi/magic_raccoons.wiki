@@ -145,7 +145,7 @@ A szekvencia diagram ábrázolja az egyszerű felhasználói körrel rendelkező
 ![image](https://user-images.githubusercontent.com/50055926/194430011-821ad7e5-0116-4a0d-ba71-1583d858521e.png) \
 *8. ábra: Adminisztrátor szerepkör által elérhető műveletek szekvencia diagramja*
 
-A szekvencia diagram az adminisztrátori jogosultsággal elérhető interakciók folyamatábrát írja le. Hasonlóan a felhasználói kérésekhez a kérés feldolgozása előtt a rendszer ellenőrzi a jogokat és csak adminisztárori jogokkal indítja el a kérést. Majd a végén az eredményt jelzi a felhasználó felé.
+A szekvencia diagram az adminisztrátori jogosultsággal elérhető interakciók folyamatábrát írja le. Az interakciók kezelése megegyezik a felhasználói kérésekével, viszont a jogok ellenőrzése máshogy történik, ezt szemlélteti a diagram(az interackiót kezelő megegyező részek le lettek egyszerűsítve). Jogosultságot igénylő kérés feldolgozása előtt a rendszer ellenőrzi a jogokat és csak adminisztárori jogokkal indítja el a kérést, majd a végén az eredményt jelzi a felhasználó felé.
 
 # Tesztelési tervek
 
