@@ -75,13 +75,29 @@ Nyissuk le a realm választó menüt, és csináljunk egyet **'caffshop'** névv
 ![New realm gomb](https://user-images.githubusercontent.com/50055926/201993365-97ffa377-5279-427c-9a0b-199aa7620da7.png) \
 ![New realm page](https://user-images.githubusercontent.com/50055926/201993853-14cc99bb-6128-4a67-8257-31f58b3b97d0.png)
 
-Csináljunk egy új klienst a frontend számára: 
+Kapcsoljuk be a regisztrációt, hogy tudjunk fiókokat létrehozni:
+![Enable user registration](https://user-images.githubusercontent.com/50055926/201998180-8908bbf7-f11a-47ba-9ffa-dd2fe9aabb5c.png)
+
+Csináljunk egy új klienst a frontend számára. Ekkor **KEYCLOAK_ID** változó értékének a client ID-nak kell lennie: 
 ![Create new client](https://user-images.githubusercontent.com/50055926/201994357-8275efd3-4474-4573-9acc-e1e8291a83e1.png) \
 ![Fill in form](https://user-images.githubusercontent.com/50055926/201995014-6e452348-f2a9-4012-b543-55c5590ae9a1.png) \
 ![Set confidental type](https://user-images.githubusercontent.com/50055926/201995435-21e13aee-37b3-4a35-95b2-8c438ed5f7dd.png)
 
 Miután létrejött a kliens állítsuk be rajta a következőt:
-![Set callback url](https://user-images.githubusercontent.com/50055926/201995839-5959a482-a525-49bf-acb9-fa5562942ee8.png) \
+![Set callback url](https://user-images.githubusercontent.com/50055926/201998439-d8e575d8-a2e8-422b-a21e-c0720869ff19.png)
 
-A kliens secret-jét másoljuk ki a Credentials menüből:
+A kliens secret-jét másoljuk ki a Credentials menüből és adjunk ezt az értéket a **KEYCLOAK_SECRET** változónak:
 ![Copy secret](https://user-images.githubusercontent.com/50055926/201996118-0937c9dd-74f5-4e70-9a84-7969a2a9f874.png)
+
+# Futtatás
+Ezzel be is fejeztük a konfigurációt, elindíthatjuk a frontend és backend-et.
+
+Backend futtatása a **\backend** mappából:
+```bash
+uvicorn main:app --reload
+```
+
+Frontend elindítása **\frontend** fejlesztésre:
+```bash
+yarn dev
+```
