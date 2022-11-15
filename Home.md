@@ -1,1 +1,3 @@
-Welcome to the magic_raccoons wiki!
+Üdvözlönk a CaffShop dokumentációnál!
+
+[Környezet beállítása](https://github.com/xShipi/magic_raccoons/wiki/Environment-Setup)
