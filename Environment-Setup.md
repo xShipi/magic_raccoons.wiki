@@ -66,4 +66,22 @@ docker compose up
 Ezután várjunk egy keveset hogy elinduljanak az adatbázisok és a Keycloak.
 # Keycloak beállítása
 
-...
+Indulás után a [localhost:8080/admin](localhost:8080/admin) linken keresztül elérhető a Keycloak admin felülete. Ekkor a felhasználónév a KEYCLOAK_ADMIN értéke, míg aKEYCLOAK_ADMIN_PASSWORD a jelszó lesz. Ezeket használva lépjünk be!
+
+Bejelentkezés után a következő felület fogad minket:
+![Keycloak admin felület](https://user-images.githubusercontent.com/50055926/201993029-ffc85d80-8fa4-4f23-95bf-4ca46c5e845d.png)
+
+Nyissuk le a realm választó menüt, és csináljunk egyet **'caffshop'** névvel (ez név fog majd szerepelni a keycloak url-ekben): \
+![New realm gomb](https://user-images.githubusercontent.com/50055926/201993365-97ffa377-5279-427c-9a0b-199aa7620da7.png) \
+![New realm page](https://user-images.githubusercontent.com/50055926/201993853-14cc99bb-6128-4a67-8257-31f58b3b97d0.png)
+
+Csináljunk egy új klienst a frontend számára: 
+![Create new client](https://user-images.githubusercontent.com/50055926/201994357-8275efd3-4474-4573-9acc-e1e8291a83e1.png) \
+![Fill in form](https://user-images.githubusercontent.com/50055926/201995014-6e452348-f2a9-4012-b543-55c5590ae9a1.png) \
+![Set confidental type](https://user-images.githubusercontent.com/50055926/201995435-21e13aee-37b3-4a35-95b2-8c438ed5f7dd.png)
+
+Miután létrejött a kliens állítsuk be rajta a következőt:
+![Set callback url](https://user-images.githubusercontent.com/50055926/201995839-5959a482-a525-49bf-acb9-fa5562942ee8.png) \
+
+A kliens secret-jét másoljuk ki a Credentials menüből:
+![Copy secret](https://user-images.githubusercontent.com/50055926/201996118-0937c9dd-74f5-4e70-9a84-7969a2a9f874.png)
