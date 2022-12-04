@@ -26,11 +26,20 @@ Csak CAFF típusú fájlt lehet feltölteni
 
 A szerver által biztosított funkcionalitásokat interneten keresztül érhetik el a felhasználók.
 
+Az alkalmahzás konténerizált, ezért könnyen hordozható, ráadásul bármilyen probléma esetén lehetővé teszi, hogy a lehető legrövidebb ideig essenek ki az alkalmazás szolgáltatásai, hiszen egy előre bekonfigurált rendszerről van szó, melyet bármikor bármilyen gépen el lehet indítani. Erről gondoskodnak a következő artifaktok:
+- /backend/requirements.txt: tartalmazza a telepítendő python könyvtárakat
+- .env: ebben vannak (biztonsági megfontolásokból) konfigurálandó értékek, mint például a jelszavak, melyeket érdemes generálni, illetve a felhasználónevek, de mindenképpen megkönnyíti a rendszer újbóli üzembehelyezését. További részletek itt találhatók: https://github.com/xShipi/magic_raccoons/wiki/Environment-Setup.
+- compose.yaml
+- dockerfile
+
 ## Autentikáció és autorizáció szempontjából
+
 A legbiztonságosabb és legidő- és energiatakarékosabb megoldásnak a KeyCloak autentikációs szolgáltatását használjuk, mely gondoskodik a jelszavak hash-eléséről és titkosításáról. Illetve segítségével mind szerepkörök, mind egyéni felhasználók szerint biztonságosan kezeli az alkalmazás a jogosultságokat. A felhasználók csak a saját adataikhoz férnek hozzá, és ezeket is a KeyCloak által biztosított felületen tudják kezelni. A szerviz használatával nincs szükség semmilyen jelszó eltárolására az alkalmazás adatbázisában - ezzel is csökkentve a támadó felületet. Arra is jó ez a szolgáltatás, hogy kényelmesen beállíthatók vele Password Policy-k, melyek teljesülését regisztrációkor ellenőrzi. Ezt az alábbi módon lehet megtenni:
 Tehát végül nem csak az ígért megkötéseket, melyek a jelszó hosszára, illetve a tartalmazott számjegyek számára vonatkoznak, hanem egyéb megkötéseket is könnyen beállíthattunk. Mindezekkel elősegítettük, hogy a felhasználónak ne legyen könnyen kitalálható jelszava, illetve, hogy időnként frissítse azt.
 Az alkalmazás funkciói bejelentkezés után érhetők csak el. Két féle szerepkört különböztetünk meg: adminisztrátorit és alap felhasználóit.
+
 Az alapfelhasználók a következő funkciókat érik el:
+
 - Regisztráció
 - bejelentkezés
 - CAFF file-ok feltöltése
@@ -40,25 +49,23 @@ Az alapfelhasználók a következő funkciókat érik el:
 - CAFF file-okhoz megjegyzés hozzáfűzése
 
 Az adminisztrátorok mindent tudnak, amit az alapfelhasználók, kiegészítve a következő funkciókkal:
+
 - képekhez fűzött megjegyzéseket módosítani
 - képeket törölni.
 
-A felhasználó törlése szerepkörhöz között - csak saját magát tudja törölni a felhasználó, illetve adminisztrátor bárkit
-Más felhasználók CAFF fájljainak és megjegyzéseinek törlése admin szerepkörhöz kötött
-## Auditálás szempontjából
-A beérkező felhasználói kérések naplózásra kerülnek, függetlenül a szerepkörüktől. Ezzel követhetővé tesszük az eseményeket, így kiszűrhetők a gyanús kéréseket, 
+A felhasználó törlése szerepkörhöz kötött - csak saját magát tudja törölni a felhasználó, illetve az adminisztrátor bárkit.
+A felhasználói adatokat csak saját magának tudja szerkeszteni minden felhasználó a KeyCloak felületén keresztül.
 
-## További biztonsági lépések
-Az alkalmahzás konténerizált, ezért könnyen hordozható, ráadásul bármilyen probléma esetén lehetővé teszi, hogy a lehető legrövidebb ideig essenek ki az alkalmazás szolgáltatásai, hiszen egy előre bekonfigurált rendszerről van szó, melyet bármikor bármilyen gépen el lehet indítani. Erről gondoskodnak a következő artifaktok:
-- /backend/requirements.txt: tartalmazza a telepítendő python könyvtárakat
-- .env: ebben vannak (biztonsági megfontolásokból) konfigurálandó értékek, mint például a jelszavak, melyeket érdemes generálni, illetve a felhasználónevek, de mindenképpen megkönnyíti a rendszer újbóli üzembehelyezését. További részletek itt találhatók: https://github.com/xShipi/magic_raccoons/wiki/Environment-Setup.
-- compose.yaml
-- dockerfile
+## Auditálás szempontjából
+
+A beérkező felhasználói kérések naplózásra kerülnek, függetlenül a szerepkörüktől. Ezzel követhetővé tesszük az eseményeket, így kiszűrhetők a gyanús kérések.
 
 ##  Támadó modellek elleni mechanizmusok
+
 A veszélyforrások rendszerezéséhez a STRIDE keretrendszert használjuk.
 
 #### Megszemélyesítés (spoofing)
+
 Támadások:
 
 - Bármilyen regisztrálatlan, külső szereplő indíthat olyan támadást, melynek során regisztrált alap felhasználónak vagy adminisztrátornak adja ki magát, és így próbál a rendszer felé kéréseket küldeni.
