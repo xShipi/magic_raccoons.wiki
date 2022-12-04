@@ -1,8 +1,8 @@
 # A rendszer biztonsága
 
 ## Bizalmasság szempontjából
-Jelszóhoz kötött a bejelentkezés. Csak bejelentkezés után érhetők el az alkalmazás funkciói, így a felhasználói adatokhoz sem lehet bejelentkezés nélkül hozzáférni. A bejelentkezett felhasználó csak a saját adataihoz fér hoztzá.
-A CAFF és CIFF file-ok metaadataihoz nem férnek hozzá a felhasználók, mivel ezen adatok egy metadata.json nevű fájlba kerülnek egy-egy CAFF file feltöltése után, melyet teljesen elszeparáltan tárolunk a filerendszerben a publikus adatoktól. CAFF-okra szintén ez vonatkozik. Mind a CAFF file-hoz való hozzáférés, mind a metaadatokhoz való hozzáférés korlátozott a követelményeknek megfelelően.
+Jelszóhoz kötött a bejelentkezés. Csak bejelentkezés után érhetők el az alkalmazás funkciói, így a felhasználói adatokhoz sem lehet bejelentkezés nélkül hozzáférni. A bejelentkezett felhasználó csak a saját adataihoz fér hozzá.
+A CAFF és CIFF file-ok metaadataihoz nem férnek hozzá a felhasználók, mivel ezen adatok egy metadata.json nevű fájlba kerülnek egy-egy CAFF file feltöltése után, melyet teljesen elszeparáltan tárolunk a fájlrendszerben a publikus adatoktól. CAFF-okra szintén ez vonatkozik. Mind a CAFF file-hoz való hozzáférés, mind a metaadatokhoz való hozzáférés korlátozott a követelményeknek megfelelően.
 A CAFF-ok előnézetei és a kommentek publikusak.
 
 ## Integritás szempontjából
@@ -26,8 +26,8 @@ Csak CAFF típusú fájlt lehet feltölteni
 
 A szerver által biztosított funkcionalitásokat interneten keresztül érhetik el a felhasználók.
 
-Az alkalmahzás konténerizált, ezért könnyen hordozható, ráadásul bármilyen probléma esetén lehetővé teszi, hogy a lehető legrövidebb ideig essenek ki az alkalmazás szolgáltatásai, hiszen egy előre bekonfigurált rendszerről van szó, melyet bármikor bármilyen gépen el lehet indítani. Erről gondoskodnak a következő artifaktok:
-- /backend/requirements.txt: tartalmazza a telepítendő python könyvtárakat
+Az alkalmazás konténerizált, ezért könnyen hordozható, ráadásul bármilyen probléma esetén lehetővé teszi, hogy a lehető legrövidebb ideig essenek ki az alkalmazás szolgáltatásai, hiszen egy előre bekonfigurált rendszerről van szó, melyet bármikor bármilyen gépen el lehet indítani. Erről gondoskodnak a következő artifaktok:
+- /backend/requirements.txt: tartalmazza a telepítendő Python könyvtárakat
 - .env: ebben vannak (biztonsági megfontolásokból) konfigurálandó értékek, mint például a jelszavak, melyeket érdemes generálni, illetve a felhasználónevek, de mindenképpen megkönnyíti a rendszer újbóli üzembehelyezését. További részletek itt találhatók: https://github.com/xShipi/magic_raccoons/wiki/Environment-Setup.
 - compose.yaml
 - dockerfile
@@ -57,7 +57,7 @@ A felhasználói adatokat csak saját magának tudja szerkeszteni minden felhasz
 
 ## Auditálás szempontjából
 
-A beérkező felhasználói kérések naplózásra kerülnek, függetlenül a szerepkörüktől. Ezzel követhetővé tesszük az eseményeket, így kiszűrhetők a gyanús kérések. Emellett úgy döntöttünk, hogy nem az összes eseményt, hanem csak a legfontosabbakat naplózzuk (feltöltés, letöltés, olyan események ,amik adat változással járnak, hibakezelt események), mert a túl gyakori logol-ás túlterhelheti a rendszert, mellyel egy eszközt adnánk egy potenciális támadó kezébe a rendszer szabotálására.
+A beérkező felhasználói kérések naplózásra kerülnek, függetlenül a szerepkörüktől. Ezzel követhetővé tesszük az eseményeket, így kiszűrhetők a gyanús kérések. Emellett úgy döntöttünk, hogy nem az összes eseményt, hanem csak a legfontosabbakat naplózzuk (feltöltés, letöltés, olyan események ,amik adat változással járnak, hibakezelt események), mert a túl gyakori log-olás túlterhelheti a rendszert, mellyel egy eszközt adnánk egy potenciális támadó kezébe a rendszer szabotálására.
 
 ##  Támadó modellek elleni mechanizmusok
 
@@ -113,7 +113,7 @@ Támadás:
 A log fájlok megmásításával akár el is fedhetők támadások, így akadályozva a rendszert abban, hogy észleljen egy adott támadást.
 Védekezés:
 - az rendszer eseményeit sql adatbázisba naplózzuk
-- logolásra csak GET végpont van, amelyhez csak az adminisztrátorok férnek hozzá.
+- log-olásra csak GET végpont van, amelyhez csak az adminisztrátorok férnek hozzá.
 - python backend-en használt SQLAlchemy toolkit fel van készítve SQL injection ellen.
 - Valgrind segítségével ellenőriztük, hogy biztonságosan kezeljük-e a memóriát.
 - SonarLint használatával kiszűrtük a tipikusan hibákhoz vezető kódolási mintákat.
