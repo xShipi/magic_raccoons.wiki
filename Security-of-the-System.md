@@ -51,10 +51,53 @@ A beérkező felhasználói kérések naplózásra kerülnek, függetlenül a sz
 ## További biztonsági lépések
 Az alkalmahzás konténerizált, ezért könnyen hordozható, ráadásul bármilyen probléma esetén lehetővé teszi, hogy a lehető legrövidebb ideig essenek ki az alkalmazás szolgáltatásai, hiszen egy előre bekonfigurált rendszerről van szó, melyet bármikor bármilyen gépen el lehet indítani. Erről gondoskodnak a következő artifaktok:
 - /backend/requirements.txt: tartalmazza a telepítendő python könyvtárakat
-- .env: ebben vannak (biztonsági megfontolásokból) konfigurálandó értékek, mint például a jelszavak, melyeket érdemes generálni, illetve a felhasználónevek, de mindenképpen megkönnyíti a rendszer újbóli üzembehelyezését. További részletek itt találhatók: https://github.com/xShipi/magic_raccoons/wiki/Handbook.
+- .env: ebben vannak (biztonsági megfontolásokból) konfigurálandó értékek, mint például a jelszavak, melyeket érdemes generálni, illetve a felhasználónevek, de mindenképpen megkönnyíti a rendszer újbóli üzembehelyezését. További részletek itt találhatók: https://github.com/xShipi/magic_raccoons/wiki/Environment-Setup.
 - compose.yaml
 - dockerfile
 
-Továbbá korlátoztuk az alkalmazás által befolyásolható tárterületet a caff mappára a docker-en belül.
-Hogy minimalizáljuk a támadó eszköztárát, ügyeltünk arra, hogy valóban csak az applikáció szempontjából elengedhetetlen könyvtárakat importáljuk, különös tekintettel a python os moduljára, melyből csak a makedirs és a listdir függvényeket importáltuk. (A caff file-ok feldolgozása kapcsán volt erre szükség, hogy külön mappában tudjuk létrehozni a publikus és a privát tartalmakat, illetve hogy a generált képeket megtaláljuk a fájlrendszerben és egy gif fájlá konvertáljuk összeségüket.) A felesleges import-ok kiszűrésében a PEP8 és a Sonarlint is segítségünkre volt.
-Ügyeltünk arra is, hogy felesleges végpontokat ne hozzunk létre.
+##  Támadó modellek elleni mechanizmusok
+A veszélyforrások rendszerezéséhez a STRIDE keretrendszert használjuk.
+#### Megszemélyesítés (spoofing)
+A támadás:
+Bármilyen regisztrálatlan, külső szereplő indíthat olyan támadást, melynek során regisztrált alap felhasználónak vagy adminisztrátornak adja ki magát, és így próbál a rendszer felé kéréseket küldeni.
+Védekezés:
+- KeyCloak-ban role-ok létrehozása, jogosultságok beállítása.
+- JWT access token használata és ellenőrzése.
+- A jogosultsági kérdéseket a KeyCloak kezeli.
+- A végpontok meghívása előtt már lefut az access token ellenőrzés.
+- regisztrált, bejelentkezett user-t # TODO
+Előfordulhat, hogy egy alapfelhasználó adminisztrátornak adja ki magát és megpróbálja például más kommentjét vagy CAFF fájlját törölni, holott erre csak adminisztrátoroknak van jogosultsága.
+Egy felhasználó egy másik felhasználónak kiadva magát megpróbálhatja annak személyes adatait módosítani, vagy az ő nevében megjegyzést írni, fájl feltölteni stb.
+Egy támadó, ha hozzáfér a webszerver és az autentikációs szerver közötti hálózathoz, megpróbálhatja megszemélyesíteni valamelyiküket és így kérést intézni a másikhoz.
+#### Hamisítás (tampering)
+Mivel az egyik a rendszer által biztosított funkció a fájlfeltöltés, ezért ez a legkézenfekvőbb módja a hamisításnak. Például CAFF fájlnak álcázva malware is kerülhet így az adatbázisba, mely további támadási lehetőségeket nyithat meg a támadó előtt. A felhasználói adatbázishoz hozzáférve átírhatják a felhasználók adatait, például akár adminisztrátori jogosultsággal is felruházhatnak egy alap felhasználót. A log fájlok megmásításával akár el is fedhetők támadások, így akadályozva a rendszert abban, hogy észleljen egy adott támadást.
+Egy támadó, ha hozzáfér a webszerver és az autentikációs szerver közötti hálózathoz, megpróbálhatja az egymáshoz intézett kéréseit úgy módosítani, hogy egy sikertelen autentikáció sikeresnek hasson.
+#### Tevékenységek  letagadása (repudiation)
+Egy adminisztrátor letagadhatná, hogy törölt egy kommentet vagy egy fájlt. A felhasználó letagadhatná egy fájl feltöltését vagy egy megjegyzés publikálását.
+#### Információ szivárgás (information disclosure)
+Ez a veszély bármilyen adattárolót, adatfolyamot vagy belső folyamatot érinthet. Például mivel a Parser C++ nyelven kerül implementálásra, ezért a memóriahasználatot is a fejlesztők "manuálisan" oldják meg. Hibás memóriahasználat esetén publikusan elérhető adatok közé kerülhetnek szenzitív adatok. Akár a felhasználó és a webszerver közötti kommunikációt is megpróbálhatják lehallgatni (vagy bármelyik másik komponensek közötti párbeszédet).
+#### Szolgáltatás-megtagadás (denial of service)
+A támadó megpróbálhatja leállítani a rendszert, vagy annyi kérést intézni felé, hogy ne tudja kiszolgálni a valós felhasználóit. Utóbbit például úgy próbálhatja meg minél gyorsabban elérni, hogy sosem fejezi be a handshake-et a szerverhez csatlakozáskor, így feleslegesen hosszan életben tartva minden elindított handshake során egy session-t.
+#### Jogosultsági szint emelése (elevation of privilege)
+Például a felhasználói adatbázisban egy felhasználó szerepét meghamisítva egy alap felhasználó adminisztrátori jogosultságokat szerezhet, így elérve a csak adminisztrátoroknak szánt funkciókat.
+
+## Szükséges biztonsági funkcionalitások
+
+A biztonsági követelmények kielégítéséhez többféle biztonsági funkcionalitást kell megterveznünk, implementálnunk és tesztelnünk. A szükséges biztonsági funkcionalitások listáját a biztonsági követelmények és abuse case-ek elemzésével kaphatjuk meg.
+
+#### Autentikáció
+Mivel alkalmazásunkkal böngészőn keresztül lépnek interakcióba a felhasználók, így a jelszó alapú azonosításra épülő autentikáció használata mellett döntöttünk.
+A jelszóra vonatkozó követelmények:
+- legalább 8 karakter hosszú,
+- tartalmazzon nagybetűt, kisbetűt és számot
+#### Autorizáció
+Kétféle szerepkört tudunk meghatározni:
+- felhasználó (vásárló)
+  - CAFF fájl feltöltés/letöltés/keresés
+  - belépés
+  - CAFF fájlhoz megjegyzés hozzáfűzése
+- adminisztrátor
+  - minden, amit a vásárló tud
+  - CAFF fájl törlése/módosítása
+
+Ennek a megvalósításához szerep alapú autorizációs mechanizmust kell implementálnunk.
