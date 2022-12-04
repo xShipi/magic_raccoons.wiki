@@ -89,6 +89,9 @@ Miután létrejött a kliens állítsuk be rajta a következőt:
 A kliens secret-jét másoljuk ki a Credentials menüből és adjunk ezt az értéket a **KEYCLOAK_SECRET** változónak:
 ![Copy secret](https://user-images.githubusercontent.com/50055926/201996118-0937c9dd-74f5-4e70-9a84-7969a2a9f874.png)
 
+Biztonsági szempontból fontos még a jelszavak formátumát bizonyos megkötésekhez kötni. Ezt az alábbi módon tehetjük meg:
+![image](https://user-images.githubusercontent.com/101016752/205478393-d6d6deb6-670c-4090-b395-829dbd9a893e.png)
+
 # Futtatás
 Ezzel be is fejeztük a konfigurációt, elindíthatjuk a frontend és backend-et.
 
