@@ -101,12 +101,14 @@ CAFF fájlnak álcázva malware feltöltése.
 Védekezés:
 - CAFF és CIFF formátum ellenőrzése.
 - Valgrind segítségével ellenőriztük, hogy biztonságosan kezeljük-e a memóriát.
+- SonarLint használatával kiszűrtük a tipikusan hibákhoz vezető kódolási mintákat.
 
 Támadás:
 
 A felhasználói adatbázishoz hozzáférve átírhatják a felhasználók adatait, például akár adminisztrátori jogosultsággal is felruházhatnak egy alap felhasználót. Megkísérelhetik mindezt SQL injection-el.
 Védekezés:
 - Valgrind segítségével ellenőriztük, hogy biztonságosan kezeljük-e a memóriát.
+- SonarLint használatával kiszűrtük a tipikusan hibákhoz vezető kódolási mintákat.
 - python backend-en használt SQLAlchemy toolkit fel van készítve SQL injection ellen.
 
 Támadás:
@@ -117,6 +119,7 @@ Védekezés:
 - logolásra csak GET végpont van, amelyhez csak az adminisztrátorok férnek hozzá.
 - python backend-en használt SQLAlchemy toolkit fel van készítve SQL injection ellen.
 - Valgrind segítségével ellenőriztük, hogy biztonságosan kezeljük-e a memóriát.
+- SonarLint használatával kiszűrtük a tipikusan hibákhoz vezető kódolási mintákat.
 
 Támadás:
 
@@ -150,6 +153,7 @@ Védekezés:
 - logolásra csak GET végpont van, amelyhez csak az adminisztrátorok férnek hozzá.
 - python backend-en használt SQLAlchemy toolkit fel van készítve SQL injection ellen.
 - Valgrind segítségével ellenőriztük, hogy biztonságosan kezeljük-e a memóriát.
+- SonarLint használatával kiszűrtük a tipikusan hibákhoz vezető kódolási mintákat.
 - nincsenek felesleges végpontok kivezetve.
 - az alkalmazás csak a caff mappához fér hozzá.
 - a publikus adatoktól külön tároljuk a védeni kívánt adatokat.
