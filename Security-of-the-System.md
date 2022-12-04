@@ -1,7 +1,7 @@
 # A rendszer biztonsága
 
 ## Bizalmasság szempontjából
-Jelszóhoz kötött a bejelentkezés. Csak bejelentkezés után érhetők el az alkalmazás funkciói, így a felhasználói adatokhoz sem lehet bejelentkezés nélkül hozzáférni. A bejelentkezett felhasználó csak a saját adataihoz fér hozzá.
+Jelszóhoz kötött a bejelentkezés. Csak bejelentkezés után érhetők el az alkalmazás funkciói, így a felhasználói adatokhoz sem lehet bejelentkezés nélkül hozzáférni. A bejelentkezett felhasználó csak a saját adataihoz fér hoztzá.
 A CAFF és CIFF file-ok metaadataihoz nem férnek hozzá a felhasználók, mivel ezen adatok egy metadata.json nevű fájlba kerülnek egy-egy CAFF file feltöltése után, melyet teljesen elszeparáltan tárolunk a filerendszerben a publikus adatoktól. CAFF-okra szintén ez vonatkozik. Mind a CAFF file-hoz való hozzáférés, mind a metaadatokhoz való hozzáférés korlátozott a követelményeknek megfelelően.
 A CAFF-ok előnézetei és a kommentek publikusak.
 
@@ -57,47 +57,110 @@ Az alkalmahzás konténerizált, ezért könnyen hordozható, ráadásul bármil
 
 ##  Támadó modellek elleni mechanizmusok
 A veszélyforrások rendszerezéséhez a STRIDE keretrendszert használjuk.
+
 #### Megszemélyesítés (spoofing)
-A támadás:
-Bármilyen regisztrálatlan, külső szereplő indíthat olyan támadást, melynek során regisztrált alap felhasználónak vagy adminisztrátornak adja ki magát, és így próbál a rendszer felé kéréseket küldeni.
+Támadások:
+- Bármilyen regisztrálatlan, külső szereplő indíthat olyan támadást, melynek során regisztrált alap felhasználónak vagy adminisztrátornak adja ki magát, és így próbál a rendszer felé kéréseket küldeni.
+- Előfordulhat, hogy egy alapfelhasználó adminisztrátornak adja ki magát és megpróbálja például más kommentjét vagy CAFF fájlját törölni, holott erre csak adminisztrátoroknak van jogosultsága.
+
 Védekezés:
 - KeyCloak-ban role-ok létrehozása, jogosultságok beállítása.
 - JWT access token használata és ellenőrzése.
 - A jogosultsági kérdéseket a KeyCloak kezeli.
-- A végpontok meghívása előtt már lefut az access token ellenőrzés.
-- regisztrált, bejelentkezett user-t # TODO
-Előfordulhat, hogy egy alapfelhasználó adminisztrátornak adja ki magát és megpróbálja például más kommentjét vagy CAFF fájlját törölni, holott erre csak adminisztrátoroknak van jogosultsága.
+- A végpontok meghívása előtt már lefut az access token ellenőrzés, így csak bejelentkezett felhasználóknak engedjük a végpont használatát.
+- Ezután regisztrált, bejelentkezett user szerepkörét ellenőrizzük, ha adminisztrátori jogosultságra van szükség az adott funkció eléréséhez.
+
+Támadás:
 Egy felhasználó egy másik felhasználónak kiadva magát megpróbálhatja annak személyes adatait módosítani, vagy az ő nevében megjegyzést írni, fájl feltölteni stb.
+
+Védekezés:
+A fentieken kívül ügyeltünk arra is, hogy a grafikus felületen ne jelenjenek meg olyan elemek, melyek funkcióját az adott jogosultsági szinten lévő felhasználónak nem lenne szabad tudni használni.
+
+Támadás:
 Egy támadó, ha hozzáfér a webszerver és az autentikációs szerver közötti hálózathoz, megpróbálhatja megszemélyesíteni valamelyiküket és így kérést intézni a másikhoz.
+
+Védekezés:
+- KeyCloak-al generálható egy titkos kulcs, amit ismernie kell a kliensnek, különben nem tud kapcsolatba lépni az autentikációs szerverrel.
+
 #### Hamisítás (tampering)
-Mivel az egyik a rendszer által biztosított funkció a fájlfeltöltés, ezért ez a legkézenfekvőbb módja a hamisításnak. Például CAFF fájlnak álcázva malware is kerülhet így az adatbázisba, mely további támadási lehetőségeket nyithat meg a támadó előtt. A felhasználói adatbázishoz hozzáférve átírhatják a felhasználók adatait, például akár adminisztrátori jogosultsággal is felruházhatnak egy alap felhasználót. A log fájlok megmásításával akár el is fedhetők támadások, így akadályozva a rendszert abban, hogy észleljen egy adott támadást.
+
+Támadás:
+CAFF fájlnak álcázva malware feltöltése.
+Védekezés:
+- CAFF és CIFF formátum ellenőrzése.
+- Valgrind segítségével ellenőriztük, hogy biztonságosan kezeljük-e a memóriát.
+
+Támadás:
+A felhasználói adatbázishoz hozzáférve átírhatják a felhasználók adatait, például akár adminisztrátori jogosultsággal is felruházhatnak egy alap felhasználót. Megkísérelhetik mindezt SQL injection-el.
+Védekezés:
+- Valgrind segítségével ellenőriztük, hogy biztonságosan kezeljük-e a memóriát.
+- python backend-en használt SQLAlchemy toolkit fel van készítve SQL injection ellen.
+
+Támadás:
+A log fájlok megmásításával akár el is fedhetők támadások, így akadályozva a rendszert abban, hogy észleljen egy adott támadást.
+Védekezés:
+- az rendszer eseményeit sql adatbázisba naplózzuk
+- logolásra csak GET végpont van, amelyhez csak az adminisztrátorok férnek hozzá.
+- python backend-en használt SQLAlchemy toolkit fel van készítve SQL injection ellen.
+- Valgrind segítségével ellenőriztük, hogy biztonságosan kezeljük-e a memóriát.
+
+Támadás:
 Egy támadó, ha hozzáfér a webszerver és az autentikációs szerver közötti hálózathoz, megpróbálhatja az egymáshoz intézett kéréseit úgy módosítani, hogy egy sikertelen autentikáció sikeresnek hasson.
+
+Védekezés:
+- KeyCloak-ban role-ok létrehozása, jogosultságok beállítása.
+- JWT access token használata és ellenőrzése.
+- A jogosultsági kérdéseket a KeyCloak kezeli.
+- A végpontok meghívása előtt már lefut az access token ellenőrzés, így csak bejelentkezett felhasználóknak engedjük a végpont használatát.
+- Ezután regisztrált, bejelentkezett user szerepkörét ellenőrizzük, ha adminisztrátori jogosultságra van szükség az adott funkció eléréséhez.
+
 #### Tevékenységek  letagadása (repudiation)
+Probléma:
 Egy adminisztrátor letagadhatná, hogy törölt egy kommentet vagy egy fájlt. A felhasználó letagadhatná egy fájl feltöltését vagy egy megjegyzés publikálását.
+- az rendszer eseményeit sql adatbázisba naplózzuk
+- logolásra csak GET végpont van, amelyhez csak az adminisztrátorok férnek hozzá.
+- Python backend-en használt SQLAlchemy toolkit fel van készítve SQL injection ellen.
+
 #### Információ szivárgás (information disclosure)
-Ez a veszély bármilyen adattárolót, adatfolyamot vagy belső folyamatot érinthet. Például mivel a Parser C++ nyelven kerül implementálásra, ezért a memóriahasználatot is a fejlesztők "manuálisan" oldják meg. Hibás memóriahasználat esetén publikusan elérhető adatok közé kerülhetnek szenzitív adatok. Akár a felhasználó és a webszerver közötti kommunikációt is megpróbálhatják lehallgatni (vagy bármelyik másik komponensek közötti párbeszédet).
+Probléma:
+Ez a veszély bármilyen adattárolót, adatfolyamot vagy belső folyamatot érinthet. Például mivel a Parser C++ nyelven kerül implementálásra, ezért a memóriahasználatot is a fejlesztők "manuálisan" oldják meg. Hibás memóriahasználat esetén publikusan elérhető adatok közé kerülhetnek szenzitív adatok.
+Védekezés:
+- az rendszer eseményeit sql adatbázisba naplózzuk
+- logolásra csak GET végpont van, amelyhez csak az adminisztrátorok férnek hozzá.
+- python backend-en használt SQLAlchemy toolkit fel van készítve SQL injection ellen.
+- Valgrind segítségével ellenőriztük, hogy biztonságosan kezeljük-e a memóriát.
+- nincsenek felesleges végpontok kivezetve.
+- az alkalmazás csak a caff mappához fér hozzá.
+- a publikus adatoktól külön tároljuk a védeni kívánt adatokat.
+- a védeni kívánt adatokat tároló mappák neveit generáljuk, így nem találhatók ki könnyen.
+- a lehető legkevesebb metódus importálunk külső könyvtárakból. Egész könyvtárak importálását kerültük.
+
+Támadás:
+Akár a felhasználó és a webszerver közötti kommunikációt is megpróbálhatják lehallgatni (vagy bármelyik másik komponensek közötti párbeszédet).
+Védekezés:
+- KeyCloak-ban role-ok létrehozása, jogosultságok beállítása.
+- JWT access token használata és ellenőrzése.
+- A jogosultsági kérdéseket a KeyCloak kezeli.
+- A végpontok meghívása előtt már lefut az access token ellenőrzés, így csak bejelentkezett felhasználóknak engedjük a végpont használatát.
+- Ezután regisztrált, bejelentkezett user szerepkörét ellenőrizzük, ha adminisztrátori jogosultságra van szükség az adott funkció eléréséhez.
+
 #### Szolgáltatás-megtagadás (denial of service)
-A támadó megpróbálhatja leállítani a rendszert, vagy annyi kérést intézni felé, hogy ne tudja kiszolgálni a valós felhasználóit. Utóbbit például úgy próbálhatja meg minél gyorsabban elérni, hogy sosem fejezi be a handshake-et a szerverhez csatlakozáskor, így feleslegesen hosszan életben tartva minden elindított handshake során egy session-t.
+Támadás:
+A támadónak sikerül a rendszert leállítania.
+Védekezés:
+- mivel az alkalmazás konténerizáltan fut, ezért:
+  - csak indirekten fér hozzá a számítógép erőforrásaihoz, korlátoltan
+  - probléma esetén könnyen újra üzembe helyezhető, mivel jól fel van konfigurálva
+
+Támadás:
+A támadó megpróbálja kéréseivel túlterhelni a rendszert.
+Védekezés:
+Csak a legérdekesebb eseményeket, mint az adatbázist módosító kéréseket (a letagadhatatlanság miatt) és a különösebb hibákat naplóztuk, ezzel erőforrást megtakarítva.
+
+
 #### Jogosultsági szint emelése (elevation of privilege)
-Például a felhasználói adatbázisban egy felhasználó szerepét meghamisítva egy alap felhasználó adminisztrátori jogosultságokat szerezhet, így elérve a csak adminisztrátoroknak szánt funkciókat.
+Támadás:
+SQL injection segítségével próbálja a támadó megváltoztatni a szerepkörét adminisztrátorra, így új jogosultságokat nyerve.
 
-## Szükséges biztonsági funkcionalitások
-
-A biztonsági követelmények kielégítéséhez többféle biztonsági funkcionalitást kell megterveznünk, implementálnunk és tesztelnünk. A szükséges biztonsági funkcionalitások listáját a biztonsági követelmények és abuse case-ek elemzésével kaphatjuk meg.
-
-#### Autentikáció
-Mivel alkalmazásunkkal böngészőn keresztül lépnek interakcióba a felhasználók, így a jelszó alapú azonosításra épülő autentikáció használata mellett döntöttünk.
-A jelszóra vonatkozó követelmények:
-- legalább 8 karakter hosszú,
-- tartalmazzon nagybetűt, kisbetűt és számot
-#### Autorizáció
-Kétféle szerepkört tudunk meghatározni:
-- felhasználó (vásárló)
-  - CAFF fájl feltöltés/letöltés/keresés
-  - belépés
-  - CAFF fájlhoz megjegyzés hozzáfűzése
-- adminisztrátor
-  - minden, amit a vásárló tud
-  - CAFF fájl törlése/módosítása
-
-Ennek a megvalósításához szerep alapú autorizációs mechanizmust kell implementálnunk.
+Védekezés:
+A python backend felel azért, hogy biztosítsa az adatbázis elérését és módosíthatóságát. Mindezt az SQLAlchemy toolkit segítségével implementáltuk. A toolkit egyben védelmet biztosít az SQL injection ellen.
