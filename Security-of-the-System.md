@@ -33,8 +33,7 @@ Az alkalmahzás konténerizált, ezért könnyen hordozható, ráadásul bármil
 - dockerfile
 
 ## Autentikáció és autorizáció szempontjából
-
-A legbiztonságosabb és legidő- és energiatakarékosabb megoldásnak a KeyCloak autentikációs szolgáltatását használjuk, mely gondoskodik a jelszavak hash-eléséről és titkosításáról. Illetve segítségével mind szerepkörök, mind egyéni felhasználók szerint biztonságosan kezeli az alkalmazás a jogosultságokat. A felhasználók csak a saját adataikhoz férnek hozzá, és ezeket is a KeyCloak által biztosított felületen tudják kezelni. A szerviz használatával nincs szükség semmilyen jelszó eltárolására az alkalmazás adatbázisában - ezzel is csökkentve a támadó felületet. Arra is jó ez a szolgáltatás, hogy kényelmesen beállíthatók vele Password Policy-k, melyek teljesülését regisztrációkor ellenőrzi. Ezt az alábbi módon lehet megtenni:
+Azt a döntést hoztuk, hogy egy ipari szinten is jól bevált módszert alkalmazunk autentikáció és autorizációs szolgáltatásnak. Ezt indokolja a biztonság szem előtt tartása, illetve, hogy lehetőséget se adjunk az implementációkból (fejlesztői mulasztásokból) eredő hibáknak. A KeyCloak autentikációs szolgáltatására esett a választásunk. A szolgáltatás gondoskodik a jelszavak hash-eléséről és titkosításáról. Illetve segítségével mind szerepkörök, mind egyéni felhasználók szerint biztonságosan kezeli az alkalmazás a jogosultságokat. A felhasználók csak a saját adataikhoz férnek hozzá, és ezeket is a KeyCloak által biztosított felületen tudják kezelni. A szerviz használatával nincs szükség semmilyen jelszó eltárolására az alkalmazás adatbázisában - ezzel is csökkentve a támadó felületet. Arra is jó ez a szolgáltatás, hogy kényelmesen beállíthatók vele Password Policy-k, melyek teljesülését regisztrációkor ellenőrzi. Ezt az alábbi módon lehet megtenni:
 Tehát végül nem csak az ígért megkötéseket, melyek a jelszó hosszára, illetve a tartalmazott számjegyek számára vonatkoznak, hanem egyéb megkötéseket is könnyen beállíthattunk. Mindezekkel elősegítettük, hogy a felhasználónak ne legyen könnyen kitalálható jelszava, illetve, hogy időnként frissítse azt.
 Az alkalmazás funkciói bejelentkezés után érhetők csak el. Két féle szerepkört különböztetünk meg: adminisztrátorit és alap felhasználóit.
 
@@ -58,7 +57,7 @@ A felhasználói adatokat csak saját magának tudja szerkeszteni minden felhasz
 
 ## Auditálás szempontjából
 
-A beérkező felhasználói kérések naplózásra kerülnek, függetlenül a szerepkörüktől. Ezzel követhetővé tesszük az eseményeket, így kiszűrhetők a gyanús kérések.
+A beérkező felhasználói kérések naplózásra kerülnek, függetlenül a szerepkörüktől. Ezzel követhetővé tesszük az eseményeket, így kiszűrhetők a gyanús kérések. Emellett úgy döntöttünk, hogy nem az összes eseményt, hanem csak a legfontosabbakat naplózzuk (feltöltés, letöltés, olyan események ,amik adat változással járnak, hibakezelt események), mert a túl gyakori logol-ás túlterhelheti a rendszert, mellyel egy eszközt adnánk egy potenciális támadó kezébe a rendszer szabotálására.
 
 ##  Támadó modellek elleni mechanizmusok
 
@@ -100,8 +99,6 @@ Támadás:
 CAFF fájlnak álcázva malware feltöltése.
 Védekezés:
 - CAFF és CIFF formátum ellenőrzése.
-- Valgrind segítségével ellenőriztük, hogy biztonságosan kezeljük-e a memóriát.
-- SonarLint használatával kiszűrtük a tipikusan hibákhoz vezető kódolási mintákat.
 
 Támadás:
 
@@ -207,4 +204,4 @@ SQL injection segítségével próbálja a támadó megváltoztatni a szerepkör
 
 Védekezés:
 
-A python backend felel azért, hogy biztosítsa az adatbázis elérését és módosíthatóságát. Mindezt az SQLAlchemy toolkit segítségével implementáltuk. A toolkit egyben védelmet biztosít az SQL injection ellen.
+A python backend felel azért, hogy biztosítsa az adatbázis elérését és módosíthatóságát. Mindezt az SQLAlchemy toolkit segítségével implementáltuk. A toolkit egyben védelmet biztosít az SQL injection ellen. Az SQLAlchemyben egyáltalán nem használunk natív SQL utasításokat, ami támadási lehetőség lenne. A speciális karakterek pedig URL encode-decode mechanizmussal biztosítva vannak.
