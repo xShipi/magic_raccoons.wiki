@@ -16,7 +16,7 @@ _<...>_ karakterek közötti részt ki kell cserélni a lokálisan generált ré
 
 > Megjegyzés: A felhasználó nevek a lokális fejlesztéshez vannak megadva, éles rendszerben az admin és hasonló nevek használata NEM ajánlott
 
-`/backend/.env`
+`.env`
 
 ```env  
 # MySQL variables 
@@ -24,6 +24,7 @@ MYSQL_ROOT_PASSWORD="<Generált jelszó>"
 MYSQL_DATABASE="caffshop"  
 MYSQL_USER="caffshop"  
 MYSQL_PASSWORD="<Generált jelszó>"
+DATABASE_URL="mysql+mysqlconnector://<MYSQL_USER>:<MYSQL_PASSWORD>@mysql:3306/<MYSQL_DATABASE>"
 
 # PostgreSQL variables
 POSTGRES_DB="keycloak"
@@ -65,8 +66,9 @@ docker compose up
 
 Ezután várjunk egy keveset hogy elinduljanak az adatbázisok és a Keycloak.
 # Keycloak beállítása
+## Realm beállítása
 
-Indulás után a [localhost:8080/admin](localhost:8080/admin) linken keresztül elérhető a Keycloak admin felülete. Ekkor a felhasználónév a KEYCLOAK_ADMIN értéke, míg aKEYCLOAK_ADMIN_PASSWORD a jelszó lesz. Ezeket használva lépjünk be!
+Indulás után a [localhost:8080/admin](localhost:8080/admin) linken keresztül elérhető a Keycloak admin felülete. Ekkor a felhasználónév a KEYCLOAK_ADMIN értéke, míg a KEYCLOAK_ADMIN_PASSWORD a jelszó lesz. Ezeket használva lépjünk be!
 
 Bejelentkezés után a következő felület fogad minket:
 ![Keycloak admin felület](https://user-images.githubusercontent.com/50055926/201993029-ffc85d80-8fa4-4f23-95bf-4ca46c5e845d.png)
@@ -77,6 +79,8 @@ Nyissuk le a realm választó menüt, és csináljunk egyet **'caffshop'** névv
 
 Kapcsoljuk be a regisztrációt, hogy tudjunk fiókokat létrehozni:
 ![Enable user registration](https://user-images.githubusercontent.com/50055926/201998180-8908bbf7-f11a-47ba-9ffa-dd2fe9aabb5c.png)
+
+## Kliens beállítása frontendnek
 
 Csináljunk egy új klienst a frontend számára. Ekkor **KEYCLOAK_ID** változó értékének a client ID-nak kell lennie: 
 ![Create new client](https://user-images.githubusercontent.com/50055926/201994357-8275efd3-4474-4573-9acc-e1e8291a83e1.png) \
@@ -89,18 +93,15 @@ Miután létrejött a kliens állítsuk be rajta a következőt:
 A kliens secret-jét másoljuk ki a Credentials menüből és adjunk ezt az értéket a **KEYCLOAK_SECRET** változónak:
 ![Copy secret](https://user-images.githubusercontent.com/50055926/201996118-0937c9dd-74f5-4e70-9a84-7969a2a9f874.png)
 
-Biztonsági szempontból fontos még a jelszavak formátumát bizonyos megkötésekhez kötni. Ezt az alábbi módon tehetjük meg:
+## Jelszó követelemények beállítása
+
+Biztonsági szempontból fontos még a jelszavak tartalmához formátumát . Ezt az alábbi módon tehetjük meg:
 ![image](https://user-images.githubusercontent.com/101016752/205478393-d6d6deb6-670c-4090-b395-829dbd9a893e.png)
 
-# Futtatás
-Ezzel be is fejeztük a konfigurációt, elindíthatjuk a frontend és backend-et.
+## Admin felhasználó beállítása
+A felületen hozzunk létre új role-t az adminoknak:
+![image](https://user-images.githubusercontent.com/50055926/205484384-c019ffd2-4244-450f-8729-f0c413456cd9.png)
 
-Backend futtatása a **\backend** mappából:
-```bash
-uvicorn main:app --reload
-```
+Fontos figyelni a role nevére
+![image](https://user-images.githubusercontent.com/50055926/205484436-04b15ee6-9de8-46d2-99e1-56ee1530972e.png)
 
-Frontend elindítása **\frontend** fejlesztésre:
-```bash
-yarn dev
-```
