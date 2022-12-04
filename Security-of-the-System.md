@@ -176,13 +176,10 @@ Védekezés:
 
 Támadás:
 
-A támadónak sikerül a rendszert leállítania.
+Inaktív session-ök fenntartásával próbálja terhelni a támadó a  renszdert.
 
 Védekezés:
-
-- mivel az alkalmazás konténerizáltan fut, ezért:
-  - csak indirekten fér hozzá a számítógép erőforrásaihoz, korlátoltan
-  - probléma esetén könnyen újra üzembe helyezhető, mivel jól fel van konfigurálva
+5 perc inaktivitás után kijelentkeztetjük a felhasználót.
 
 Támadás:
 
@@ -192,6 +189,15 @@ Védekezés:
 
 Csak a legérdekesebb eseményeket, mint az adatbázist módosító kéréseket (a letagadhatatlanság miatt) és a különösebb hibákat naplóztuk, ezzel erőforrást megtakarítva.
 
+Támadás:
+
+A támadónak sikerül a rendszert leállítania.
+
+Védekezés:
+
+- mivel az alkalmazás konténerizáltan fut, ezért:
+  - csak indirekten fér hozzá a számítógép erőforrásaihoz, korlátoltan
+  - probléma esetén könnyen újra üzembe helyezhető, mivel jól fel van konfigurálva
 
 #### Jogosultsági szint emelése (elevation of privilege)
 
