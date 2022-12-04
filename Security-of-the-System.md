@@ -95,6 +95,12 @@ Védekezés:
 #### Hamisítás (tampering)
 
 Támadás:
+A támadó root jogosultsággal hozzáfér a fájlrendszer egészéhez.
+
+Védekezés:
+A konténer létrehozásakor az alkalmazást és függőségeit root jogosultsággal hozzuk létre, de a további műveletekhez már egy új user group-ot hozunk létre egy új felhasználóval. A group jogosultságát a /caff/data mappára korlátoztuk, hiszen egyedül ide írhat és innen olvashat az alkalmazás. Az alkalmazást ezzel a korlátozott jogosultsági körrel rendelkező user-el tudjuk csak elindítani a konténerbe lépve, így az alkalmazás is csak a /caff/data mappát éri el. 
+
+Támadás:
 
 CAFF fájlnak álcázva malware feltöltése.
 Védekezés:
@@ -205,3 +211,9 @@ SQL injection segítségével próbálja a támadó megváltoztatni a szerepkör
 Védekezés:
 
 A python backend felel azért, hogy biztosítsa az adatbázis elérését és módosíthatóságát. Mindezt az SQLAlchemy toolkit segítségével implementáltuk. A toolkit egyben védelmet biztosít az SQL injection ellen. Az SQLAlchemyben egyáltalán nem használunk natív SQL utasításokat, ami támadási lehetőség lenne. A speciális karakterek pedig URL encode-decode mechanizmussal biztosítva vannak.
+
+
+## Tesztelés
+
+A tervezés során leírt összes tesztelési módszer szerint tesztelésre került az alkalmazás.
+A grafikus felületet manuálisan teszteltük.
