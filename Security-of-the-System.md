@@ -59,7 +59,7 @@ A felhasználói adatokat csak saját magának tudja szerkeszteni minden felhasz
 
 A beérkező felhasználói kérések naplózásra kerülnek, függetlenül a szerepkörüktől. Ezzel követhetővé tesszük az eseményeket, így kiszűrhetők a gyanús kérések. Emellett úgy döntöttünk, hogy nem az összes eseményt, hanem csak a legfontosabbakat naplózzuk (feltöltés, letöltés, olyan események ,amik adat változással járnak, hibakezelt események), mert a túl gyakori log-olás túlterhelheti a rendszert, mellyel egy eszközt adnánk egy potenciális támadó kezébe a rendszer szabotálására.
 
-##  Támadó modellek elleni mechanizmusok
+##  Támadó modellek elleni védekezés
 
 A veszélyforrások rendszerezéséhez a STRIDE keretrendszert használjuk.
 
@@ -212,6 +212,13 @@ Védekezés:
 
 A python backend felel azért, hogy biztosítsa az adatbázis elérését és módosíthatóságát. Mindezt az SQLAlchemy toolkit segítségével implementáltuk. A toolkit egyben védelmet biztosít az SQL injection ellen. Az SQLAlchemyben egyáltalán nem használunk natív SQL utasításokat, ami támadási lehetőség lenne. A speciális karakterek pedig URL encode-decode mechanizmussal biztosítva vannak.
 
+## További megfontolások az alkalmazás minőségéért
+
+Python FastAPI használatával készítettük el a backend Rest API-ját. Ennek előnyei:
+
+- webes keretrendszerek között nagyon hatékonynak számít
+- támogatja a konkurrens működést
+- automatikus típusellenőrzést hajt végre a beérkező kérések paraméterein. Probléma esetén egy JSON üzenet formájában informál
 
 ## Tesztelés
 
